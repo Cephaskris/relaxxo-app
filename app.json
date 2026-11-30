@@ -6,13 +6,13 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "backgroundColor": "#E7FBFA",
+    "backgroundColor": "#F5FEFF",
     "newArchEnabled": true,
     "android": {
       "package": "com.relaxxo.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#2EC4B6"
+        "backgroundColor": "#0E2F76"
       },
       "permissions": [
         "ACCESS_COARSE_LOCATION",
@@ -54,7 +54,7 @@
     },
     "icon": "./assets/icon.png",
     "splash": {
-      "backgroundColor": "#E7FBFA",
+      "backgroundColor": "#F5FEFF",
       "image": "./assets/icon.png",
       "resizeMode": "contain"
     }

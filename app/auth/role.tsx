@@ -72,7 +72,7 @@ export default function ChooseRole() {
               </View>
               <View style={{ flex: 1 }}>
                 <T style={{ fontFamily: F.medium, fontSize: 17, color: active ? C.onBrand : C.ink }}>{o.title}</T>
-                <T v="small" style={{ color: active ? "#E7FBFA" : C.muted }}>{o.sub}</T>
+                <T v="small" style={{ color: active ? C.onBrand : C.muted }}>{o.sub}</T>
               </View>
             </Pressable>
           );

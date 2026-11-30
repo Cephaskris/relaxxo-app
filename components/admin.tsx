@@ -15,7 +15,7 @@ export function Stat({ label, value, tone }: { label: string; value: string | nu
         gap: 6,
       }}
     >
-      <T v="label" style={{ color: tone === "dark" ? "#E7FBFA" : tone === "lime" ? C.onLime : C.muted }}>{label}</T>
+      <T v="label" style={{ color: tone === "dark" ? C.onBrand : tone === "lime" ? C.onLime : C.muted }}>{label}</T>
       <T style={{ fontFamily: F.regular, fontSize: 32, letterSpacing: -1, color: tone === "dark" ? C.onBrand : tone === "lime" ? C.onLime : C.ink }}>{value}</T>
     </View>
   );

@@ -106,7 +106,13 @@ export function Btn({
       disabled={disabled || loading}
       style={({ pressed }) => [
         s.btn,
-        { backgroundColor: bg, opacity: disabled ? 0.45 : pressed ? 0.85 : 1, paddingRight: arrow ? 6 : 24 },
+        {
+          backgroundColor: bg,
+          borderWidth: tone === "light" ? 1 : 0,
+          borderColor: colors.line,
+          opacity: disabled ? 0.45 : pressed ? 0.85 : 1,
+          paddingRight: arrow ? 6 : 24,
+        },
         { justifyContent: arrow ? "space-between" : "center" },
         style,
       ]}
@@ -150,6 +156,8 @@ export function CircleBtn({
         height: size,
         borderRadius: size / 2,
         backgroundColor: bg,
+        borderWidth: tone === "light" ? 1 : 0,
+        borderColor: colors.line,
         alignItems: "center",
         justifyContent: "center",
         opacity: pressed ? 0.8 : 1,

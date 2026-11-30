@@ -131,7 +131,7 @@ export default function ClientHome() {
               </Pressable>
             ) : null}
             <CircleBtn
-              label={themeMode === "dark" ? "Switch to Light Spa" : "Switch to Deep Teal"}
+              label={themeMode === "dark" ? "Switch to Crisp White" : "Switch to Royal Navy"}
               onPress={toggle}
               icon={
                 themeMode === "dark" ? (

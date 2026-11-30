@@ -41,11 +41,11 @@ export function WalletScreen() {
           <T v="small" style={{ color: colors.onLime }}>CC</T>
         </Card>
         <Card dark style={{ flex: 1, gap: 6, paddingVertical: 22 }}>
-          <T v="label" style={{ color: "#E7FBFA" }}>Used this month</T>
+          <T v="label" style={{ color: colors.onBrand }}>Used this month</T>
           <T style={{ fontFamily: F.regular, fontSize: 48, lineHeight: 54, letterSpacing: -1.5, color: colors.onBrand, marginVertical: 2 }}>
             {w.history.filter((h) => h.delta < 0 && h.at > Date.now() - 30 * 86400000).reduce((n, h) => n - h.delta, 0)}
           </T>
-          <T v="small" style={{ color: "#E7FBFA" }}>CC</T>
+          <T v="small" style={{ color: colors.onBrand }}>CC</T>
         </Card>
       </Row>
 
