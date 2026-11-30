@@ -166,7 +166,18 @@ export default function TherapistsInArea() {
                 onPress={() => router.push(`/therapist/${t._id}`)}
                 accessibilityRole="button"
                 accessibilityLabel={`Open ${t.displayName}`}
-                style={{ backgroundColor: C.card, borderRadius: 28, padding: 4 }}
+                style={{
+                  backgroundColor: C.card,
+                  borderRadius: 28,
+                  padding: 4,
+                  borderWidth: 1,
+                  borderColor: C.line,
+                  shadowColor: "#0E2F76",
+                  shadowOpacity: 0.08,
+                  shadowRadius: 20,
+                  shadowOffset: { width: 0, height: 8 },
+                  elevation: 4,
+                }}
               >
                 <View style={{ height: 260, borderRadius: 24, overflow: "hidden" }}>
                   {t.photo ? (

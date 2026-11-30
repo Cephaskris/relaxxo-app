@@ -66,7 +66,7 @@ export default function TherapistDashboard() {
           />
           <Pressable
             onPress={() => router.push("/pro/wallet")}
-            style={{ height: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: colors.card, flexDirection: "row", alignItems: "center", gap: 6 }}
+            style={{ height: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, flexDirection: "row", alignItems: "center", gap: 6 }}
           >
             <Wallet size={18} strokeWidth={ICON.stroke} color={colors.ink} />
             <T style={{ fontFamily: F.medium }}>{d.credits} CC</T>

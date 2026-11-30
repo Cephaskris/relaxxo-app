@@ -106,6 +106,8 @@ export default function ClientHome() {
                 paddingHorizontal: 16,
                 borderRadius: 26,
                 backgroundColor: colors.card,
+                borderWidth: 1,
+                borderColor: colors.line,
               }}
             >
               <MapPin size={20} strokeWidth={ICON.stroke} color={colors.accent} />
@@ -171,14 +173,16 @@ export default function ClientHome() {
               height: 44,
               paddingHorizontal: 16,
               borderRadius: 22,
-              backgroundColor: loc.source === "gps" ? C.lime : C.card,
+              backgroundColor: loc.source === "gps" ? colors.lime : colors.card,
+              borderWidth: loc.source === "gps" ? 0 : 1,
+              borderColor: colors.line,
               flexDirection: "row",
               alignItems: "center",
               gap: 6,
             }}
           >
-            <LocateFixed size={18} strokeWidth={ICON.stroke} color={C.ink} />
-            <T style={{ fontSize: 14 }}>Near me</T>
+            <LocateFixed size={18} strokeWidth={ICON.stroke} color={loc.source === "gps" ? colors.onLime : colors.ink} />
+            <T style={{ fontSize: 14, fontFamily: loc.source === "gps" ? F.medium : F.regular, color: loc.source === "gps" ? colors.onLime : colors.ink }}>Near me</T>
           </Pressable>
         </Row>
         {error ? (

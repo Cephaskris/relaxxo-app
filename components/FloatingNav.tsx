@@ -28,9 +28,9 @@ export function makeFloatingNav(items: NavItem[]) {
             alignItems: "center",
             paddingHorizontal: 8,
             gap: 10,
-            shadowColor: "#000",
-            shadowOpacity: 0.14,
-            shadowRadius: 18,
+            shadowColor: "#0E2F76",
+            shadowOpacity: 0.12,
+            shadowRadius: 22,
             shadowOffset: { width: 0, height: 8 },
             elevation: 6,
           }}

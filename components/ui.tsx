@@ -110,6 +110,11 @@ export function Btn({
           backgroundColor: bg,
           borderWidth: tone === "light" ? 1 : 0,
           borderColor: colors.line,
+          shadowColor: "#0E2F76",
+          shadowOpacity: tone === "light" ? 0.04 : 0.12,
+          shadowRadius: 12,
+          shadowOffset: { width: 0, height: 4 },
+          elevation: tone === "light" ? 1 : 3,
           opacity: disabled ? 0.45 : pressed ? 0.85 : 1,
           paddingRight: arrow ? 6 : 24,
         },
@@ -158,6 +163,11 @@ export function CircleBtn({
         backgroundColor: bg,
         borderWidth: tone === "light" ? 1 : 0,
         borderColor: colors.line,
+        shadowColor: "#0E2F76",
+        shadowOpacity: tone === "light" ? 0.05 : 0.12,
+        shadowRadius: 10,
+        shadowOffset: { width: 0, height: 3 },
+        elevation: 2,
         alignItems: "center",
         justifyContent: "center",
         opacity: pressed ? 0.8 : 1,
@@ -191,11 +201,13 @@ export function Chip({ label, active, onPress }: { label: string; active?: boole
         paddingHorizontal: 18,
         borderRadius: R.pill,
         backgroundColor: active ? colors.brand : colors.card,
+        borderWidth: active ? 0 : 1,
+        borderColor: colors.line,
         alignItems: "center",
         justifyContent: "center",
       }}
     >
-      <Text style={{ fontFamily: F.regular, fontSize: 14, color: active ? colors.onBrand : colors.ink }}>{label}</Text>
+      <Text style={{ fontFamily: active ? F.medium : F.regular, fontSize: 14, color: active ? colors.onBrand : colors.ink }}>{label}</Text>
     </Pressable>
   );
 }
@@ -205,7 +217,19 @@ export function Pill({ label, tone = "light", icon }: { label: string; tone?: "l
   const bg = tone === "lime" ? colors.lime : tone === "dark" ? colors.brand : colors.card;
   const fg = tone === "dark" ? colors.onBrand : tone === "lime" ? colors.onLime : colors.ink;
   return (
-    <View style={{ height: 32, paddingHorizontal: 12, borderRadius: 16, backgroundColor: bg, flexDirection: "row", alignItems: "center", gap: 4 }}>
+    <View
+      style={{
+        height: 32,
+        paddingHorizontal: 12,
+        borderRadius: 16,
+        backgroundColor: bg,
+        borderWidth: tone === "light" ? 1 : 0,
+        borderColor: colors.line,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 4,
+      }}
+    >
       {icon}
       <Text style={{ fontFamily: F.medium, fontSize: 13, color: fg }}>{label}</Text>
     </View>
@@ -216,7 +240,27 @@ export function Pill({ label, tone = "light", icon }: { label: string; tone?: "l
 
 export function Card({ children, style, dark }: { children: React.ReactNode; style?: StyleProp<ViewStyle>; dark?: boolean }) {
   const { colors } = useTheme();
-  return <View style={[{ backgroundColor: dark ? colors.brand : colors.card, borderRadius: R.card, padding: 20 }, style]}>{children}</View>;
+  return (
+    <View
+      style={[
+        {
+          backgroundColor: dark ? colors.brand : colors.card,
+          borderRadius: R.card,
+          padding: 20,
+          borderWidth: dark ? 0 : 1,
+          borderColor: colors.line,
+          shadowColor: "#0E2F76",
+          shadowOpacity: dark ? 0.14 : 0.06,
+          shadowRadius: 16,
+          shadowOffset: { width: 0, height: 6 },
+          elevation: dark ? 3 : 2,
+        },
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
 }
 
 export function Field({ label, error, style, ...p }: TextInputProps & { label: string; error?: string | null }) {
