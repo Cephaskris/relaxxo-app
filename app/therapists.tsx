@@ -207,15 +207,21 @@ export default function TherapistsInArea() {
           </Row>
         ) : null}
 
-        <View style={{ marginHorizontal: 16, marginBottom: 12, height: 80, borderRadius: 40, backgroundColor: C.nav, flexDirection: "row", alignItems: "center", paddingHorizontal: 8, gap: 8 }}>
-          <Btn label="View & connect" style={{ flex: 1, height: 64 }} disabled={!t} onPress={() => t && router.push(`/therapist/${t._id}`)} />
-          <CircleBtn
-            size={64}
-            label="See area on map"
-            onPress={() => Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`)}
-            icon={<MapIcon size={26} strokeWidth={ICON.stroke} color={C.ink} />}
-          />
-        </View>
+        {t ? (
+          <View style={{ marginHorizontal: 16, marginBottom: 12, height: 80, borderRadius: 40, backgroundColor: C.nav, borderWidth: 1, borderColor: C.line, flexDirection: "row", alignItems: "center", paddingHorizontal: 8, gap: 8 }}>
+            <Btn label="View & connect" style={{ flex: 1, height: 64 }} onPress={() => router.push(`/therapist/${t._id}`)} />
+            <CircleBtn
+              size={64}
+              label={`Directions to ${t.displayName}'s area`}
+              onPress={() =>
+                Linking.openURL(
+                  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${t.area}, ${loc.city}, Nigeria`)}`,
+                )
+              }
+              icon={<MapIcon size={26} strokeWidth={ICON.stroke} color={C.ink} />}
+            />
+          </View>
+        ) : null}
       </View>
     </SafeAreaView>
   );
