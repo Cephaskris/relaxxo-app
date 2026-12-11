@@ -12,18 +12,22 @@ export const list = query({
     const user = await requireUser(ctx);
     const u = await ctx.db.get(unlockId);
     if (!u || (u.clientId !== user._id && u.therapistUserId !== user._id)) return [];
-    if (u.chatStartedAt && Date.now() - u.chatStartedAt >= CHAT_TTL_MS) return [];
+    const now = Date.now();
+    if (u.chatStartedAt && now - u.chatStartedAt >= CHAT_TTL_MS) return [];
     const msgs = await ctx.db
       .query("messages")
       .withIndex("by_unlock", (q) => q.eq("unlockId", unlockId))
       .order("desc")
       .take(200);
-    return msgs.reverse().map((m) => ({
-      _id: m._id,
-      body: m.body,
-      mine: m.senderId === user._id,
-      at: m._creationTime,
-    }));
+    return msgs
+      .filter((m) => now - m._creationTime < CHAT_TTL_MS)
+      .reverse()
+      .map((m) => ({
+        _id: m._id,
+        body: m.body,
+        mine: m.senderId === user._id,
+        at: m._creationTime,
+      }));
   },
 });
 
@@ -76,7 +80,7 @@ export const purgeThread = internalMutation({
   },
 });
 
-// Hourly safety sweep to delete any chat messages whose thread started >= 48 hours ago.
+// Hourly sweep to permanently delete any inbox message older than 48 hours.
 export const purgeExpiredChats = internalMutation({
   args: {},
   handler: async (ctx) => {
@@ -85,18 +89,8 @@ export const purgeExpiredChats = internalMutation({
       .query("messages")
       .filter((q) => q.lte(q.field("_creationTime"), cutoff))
       .take(500);
-    const expiredUnlockIds = new Set(oldMsgs.map((m) => m.unlockId));
-    for (const unlockId of expiredUnlockIds) {
-      const msgs = await ctx.db
-        .query("messages")
-        .withIndex("by_unlock", (q) => q.eq("unlockId", unlockId))
-        .collect();
-      const startedAt = msgs.reduce((min, m) => Math.min(min, m._creationTime), Infinity);
-      if (startedAt <= cutoff) {
-        for (const m of msgs) {
-          await ctx.db.delete(m._id);
-        }
-      }
+    for (const m of oldMsgs) {
+      await ctx.db.delete(m._id);
     }
   },
 });

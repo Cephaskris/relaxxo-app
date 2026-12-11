@@ -5,6 +5,8 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { internal } from "./_generated/api";
 import { requireRole, requireUser, getSettings, applyCredits, rateLimit } from "./lib/helpers";
 
+const INBOX_TTL_MS = 48 * 3600_000; // Hide & purge inbox threads/messages after 48 hours
+
 export function isActive(u: Doc<"unlocks">) {
   return !u.refunded && u.expiresAt > Date.now();
 }
@@ -107,6 +109,7 @@ async function threadSummary(ctx: QueryCtx, u: Doc<"unlocks">, viewerId: Id<"use
     .withIndex("by_unlock", (q) => q.eq("unlockId", u._id))
     .order("desc")
     .first();
+  const validLast = last && Date.now() - last._creationTime < INBOX_TTL_MS ? last : null;
   const existingReview = await ctx.db
     .query("reviews")
     .withIndex("by_unlock", (q) => q.eq("unlockId", u._id))
@@ -116,7 +119,7 @@ async function threadSummary(ctx: QueryCtx, u: Doc<"unlocks">, viewerId: Id<"use
     otherName,
     otherArea,
     therapistId: u.therapistId,
-    lastMessage: last?.body ?? null,
+    lastMessage: validLast?.body ?? null,
     lastAt: u.lastMessageAt,
     unlockedAt: u._creationTime,
     active: isActive(u),
@@ -146,7 +149,12 @@ export const myThreads = query({
         .order("desc")
         .take(50);
     }
-    const out = await Promise.all(rows.map((u) => threadSummary(ctx, u, user._id)));
+    const cutoff = Date.now() - INBOX_TTL_MS;
+    const activeRows = rows.filter((u) => {
+      const startedAt = u.chatStartedAt ?? u._creationTime;
+      return startedAt > cutoff;
+    });
+    const out = await Promise.all(activeRows.map((u) => threadSummary(ctx, u, user._id)));
     return out.sort((a, b) => b.lastAt - a.lastAt);
   },
 });
