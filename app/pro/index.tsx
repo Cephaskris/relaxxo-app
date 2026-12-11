@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 import { router } from "expo-router";
 import { useMutation, useQuery } from "convex/react";
-import { Wallet, Sun, Moon } from "lucide-react-native";
+import { Wallet } from "lucide-react-native";
 import { api } from "@/convex/_generated/api";
 import { Screen, T, Row, Btn, Card, ErrorNote, Loading, CircleBtn } from "@/components/ui";
 import { Sheet } from "@/components/Sheet";
@@ -13,7 +13,7 @@ import { C, F, ICON } from "@/lib/theme";
 import { errorMessage, timeLeft } from "@/lib/util";
 
 export default function TherapistDashboard() {
-  const { mode, colors, toggle } = useTheme();
+  const { colors } = useTheme();
   const me = useQuery(api.users.me);
   const d = useQuery(api.therapists.dashboard);
   const settings = useQuery(api.settings.publicSettings);
@@ -52,18 +52,6 @@ export default function TherapistDashboard() {
       <Row style={{ justifyContent: "space-between" }}>
         <ProviderStatePicker kind="therapist" city={d.city} area={d.area} />
         <Row gap={8}>
-          <CircleBtn
-            size={44}
-            label={mode === "dark" ? "Switch to Light" : "Switch to Obsidian"}
-            onPress={toggle}
-            icon={
-              mode === "dark" ? (
-                <Sun size={18} strokeWidth={ICON.stroke} color={colors.accent} />
-              ) : (
-                <Moon size={18} strokeWidth={ICON.stroke} color={colors.ink} />
-              )
-            }
-          />
           <Pressable
             onPress={() => router.push("/pro/wallet")}
             style={{ height: 44, paddingHorizontal: 14, borderRadius: 22, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, flexDirection: "row", alignItems: "center", gap: 6 }}

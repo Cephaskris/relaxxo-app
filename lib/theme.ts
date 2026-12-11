@@ -1,7 +1,7 @@
-// Relaxxoo design tokens — Obsidian (#161616) + Crimson (#DA0D12) + Deep Burgundy (#80060B)
+// Relaxxoo design tokens — Dark Mode Only: Obsidian (#161616) + Crimson (#DA0D12) + Deep Burgundy (#80060B)
 // + Charcoal (#424141) + Stone (#666362) + Silver (#CBCAC8).
 
-export type ThemeMode = "light" | "dark";
+export type ThemeMode = "dark";
 
 export const PALETTES = {
   dark: {
@@ -22,25 +22,6 @@ export const PALETTES = {
     onLime: "#FFFFFF",
     onBrand: "#FFFFFF",
     placeholder: ["#80060B", "#424141", "#DA0D12", "#666362"],
-  },
-  light: {
-    bg: "#F7F6F5",
-    card: "#FFFFFF",
-    ink: "#161616",
-    brand: "#161616",
-    muted: "#666362",
-    line: "#CBCAC8",
-    soft: "#ECEBE9",
-    lime: "#DA0D12",
-    accent: "#80060B",
-    goldSoft: "#80060B",
-    nav: "#EAE9E7",
-    danger: "#80060B",
-    dangerSoft: "#FBE9EA",
-    success: "#166534",
-    onLime: "#FFFFFF",
-    onBrand: "#FFFFFF",
-    placeholder: ["#161616", "#80060B", "#424141", "#666362"],
   },
 } as const;
 
