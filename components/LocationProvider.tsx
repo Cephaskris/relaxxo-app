@@ -21,6 +21,7 @@ type Ctx = Loc & {
   setWheelIndex: (index: number) => void;
   setArea: (index: number) => void;
   toggleCityArea: (areaName: string) => void;
+  setSelectedAreas: (areaNames: string[]) => void;
   setAllAreas: () => void;
   setCustom: (label: string, lat: number, lng: number) => void;
   useGPS: () => Promise<void>;
@@ -149,6 +150,25 @@ export function LocationProvider({ children }: { children: React.ReactNode }) {
             areaIndex: idx,
             selectedAreas: next,
             label: next.length === 1 ? next[0] : `${next.length} cities in ${loc.city}`,
+            lat: matched.lat,
+            lng: matched.lng,
+            source: "area",
+          });
+        }
+      },
+      setSelectedAreas: (areaNames: string[]) => {
+        const clean = areaNames.filter((n) => areas.some((a) => a.name === n));
+        if (clean.length === 0) {
+          selectWheel(0);
+        } else {
+          const matched = areas.find((x) => x.name === clean[0]) ?? areas[0];
+          const idx = Math.max(0, areas.findIndex((x) => x.name === clean[0]));
+          setLoc({
+            ...loc,
+            wheelIndex: idx + 1,
+            areaIndex: idx,
+            selectedAreas: clean,
+            label: clean.length === 1 ? clean[0] : `${clean.length} cities in ${loc.city}`,
             lat: matched.lat,
             lng: matched.lng,
             source: "area",

@@ -122,13 +122,27 @@ export function LocationPicker({
         city={city}
         selectedAreas={selectedCities}
         isWholeCity={isAllAreas}
-        onSelectWholeCity={selectAllAreas}
-        onToggleArea={(areaName) => {
-          const found = areas.find((a) => a.name === areaName);
-          if (found) toggleCity(found);
+        onApply={(picked) => {
+          if (picked.length === 0) {
+            selectAllAreas();
+          } else {
+            const matched = areas.filter((a) => picked.includes(a.name));
+            if (matched.length === 0) {
+              selectAllAreas();
+            } else {
+              const avgLat = matched.reduce((s, a) => s + a.lat, 0) / matched.length;
+              const avgLng = matched.reduce((s, a) => s + a.lng, 0) / matched.length;
+              onChange({
+                area: matched.map((a) => a.name).join(", "),
+                lat: avgLat,
+                lng: avgLng,
+                address: value?.address,
+              });
+            }
+          }
         }}
         label={`Select location(s) in ${city}`}
-        hint={`Choose Whole of ${city} or pick specific areas you cover`}
+        hint={`Choose Whole of ${city} or pick specific areas you cover, then tap Done`}
       />
       <T v="label" style={{ marginTop: 6 }}>Exact location {exactRequired ? "(required)" : "(recommended)"}</T>
       <Row>

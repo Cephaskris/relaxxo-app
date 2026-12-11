@@ -23,7 +23,6 @@ export default function Stays() {
     allAreas: isWholeState,
   });
   const areas = CITIES[loc.city] ?? CITIES.Lagos;
-  if (res === undefined) return <Loading />;
 
   const headerTitle =
     loc.selectedAreas.length === 0
@@ -50,15 +49,16 @@ export default function Stays() {
           city={loc.city}
           selectedAreas={loc.selectedAreas}
           isWholeCity={loc.selectedAreas.length === 0 && loc.source !== "gps"}
-          onSelectWholeCity={() => loc.setAllAreas()}
-          onToggleArea={(areaName) => loc.toggleCityArea(areaName)}
+          onApply={(next) => loc.setSelectedAreas(next)}
           label={`Location in ${loc.city}`}
-          hint={`Tap above to select a location in ${loc.city}`}
+          hint={`Tap above to select one or more locations in ${loc.city}`}
         />
       </View>
 
       <View style={{ gap: 14, marginTop: 20 }}>
-        {!res.open ? (
+        {res === undefined ? (
+          <View style={{ paddingVertical: 40 }}><Loading /></View>
+        ) : !res.open ? (
           <T v="h2">Stays are coming soon to {loc.city}.</T>
         ) : res.hotels.length === 0 ? (
           <T v="label">No hotels with free rooms are online here right now.</T>

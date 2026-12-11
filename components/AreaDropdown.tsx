@@ -11,18 +11,21 @@ type Props = {
   city: string;
   selectedAreas: string[];
   isWholeCity: boolean;
-  onSelectWholeCity: () => void;
-  onToggleArea: (areaName: string, index: number) => void;
+  onApply?: (areas: string[]) => void;
+  onSelectWholeCity?: () => void;
+  onToggleArea?: (areaName: string, index: number) => void;
   multi?: boolean;
   label?: string;
   hint?: string;
 };
 
 // Searchable dropdown for picking one or more locations/areas inside a Nigerian state.
+// In multi-select mode, selections are staged locally and only applied when tapping "Done".
 export function AreaDropdown({
   city,
   selectedAreas,
   isWholeCity,
+  onApply,
   onSelectWholeCity,
   onToggleArea,
   multi = true,
@@ -32,11 +35,61 @@ export function AreaDropdown({
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
+  const [draftWhole, setDraftWhole] = useState(isWholeCity);
+  const [draftAreas, setDraftAreas] = useState<string[]>(selectedAreas);
 
   const areas = CITIES[city] ?? CITIES.Lagos;
   const filtered = areas
     .map((a, idx) => ({ area: a, idx }))
     .filter(({ area }) => area.name.toLowerCase().includes(search.trim().toLowerCase()));
+
+  function openSheet() {
+    setSearch("");
+    setDraftWhole(isWholeCity);
+    setDraftAreas(selectedAreas);
+    setOpen(true);
+  }
+
+  function toggleDraftArea(name: string, idx: number) {
+    if (!multi) {
+      onToggleArea?.(name, idx);
+      setOpen(false);
+      return;
+    }
+    setDraftWhole(false);
+    setDraftAreas((cur) => {
+      const next = cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name];
+      if (next.length === 0) setDraftWhole(true);
+      return next;
+    });
+  }
+
+  function selectDraftWhole() {
+    if (!multi) {
+      onSelectWholeCity?.();
+      setOpen(false);
+      return;
+    }
+    setDraftWhole(true);
+    setDraftAreas([]);
+  }
+
+  function commitDone() {
+    setOpen(false);
+    const nextAreas = draftWhole ? [] : draftAreas;
+    if (onApply) {
+      onApply(nextAreas);
+      return;
+    }
+    if (nextAreas.length === 0) {
+      onSelectWholeCity?.();
+    } else {
+      for (const name of nextAreas) {
+        const idx = areas.findIndex((a) => a.name === name);
+        if (idx >= 0) onToggleArea?.(name, idx);
+      }
+    }
+  }
 
   const summary = isWholeCity
     ? `Whole of ${city}`
@@ -46,14 +99,15 @@ export function AreaDropdown({
         ? selectedAreas[0]
         : `${selectedAreas.length} locations in ${city}`;
 
+  const doneLabel = draftWhole || draftAreas.length === 0
+    ? `Done · Whole of ${city}`
+    : `Done (${draftAreas.length} selected)`;
+
   return (
     <View style={{ gap: 6 }}>
       <T v="label">{label ?? `Select a location in ${city}`}</T>
       <Pressable
-        onPress={() => {
-          setSearch("");
-          setOpen(true);
-        }}
+        onPress={openSheet}
         accessibilityRole="button"
         accessibilityLabel={`Select a location in ${city}`}
         style={{
@@ -90,10 +144,7 @@ export function AreaDropdown({
           <View style={{ gap: 6, paddingVertical: 4 }}>
             {!search.trim() ? (
               <Pressable
-                onPress={() => {
-                  onSelectWholeCity();
-                  if (!multi) setOpen(false);
-                }}
+                onPress={selectDraftWhole}
                 style={{
                   flexDirection: "row",
                   alignItems: "center",
@@ -101,27 +152,24 @@ export function AreaDropdown({
                   paddingHorizontal: 16,
                   paddingVertical: 14,
                   borderRadius: 18,
-                  backgroundColor: isWholeCity ? colors.lime : colors.card,
-                  borderWidth: isWholeCity ? 0 : 1,
+                  backgroundColor: (multi ? draftWhole : isWholeCity) ? colors.lime : colors.card,
+                  borderWidth: (multi ? draftWhole : isWholeCity) ? 0 : 1,
                   borderColor: colors.line,
                 }}
               >
-                <T style={{ fontFamily: F.medium, fontSize: 15, color: isWholeCity ? colors.onLime : colors.ink }}>
+                <T style={{ fontFamily: F.medium, fontSize: 15, color: (multi ? draftWhole : isWholeCity) ? colors.onLime : colors.ink }}>
                   Whole of {city}
                 </T>
-                {isWholeCity ? <Check size={18} strokeWidth={ICON.stroke} color={colors.onLime} /> : null}
+                {(multi ? draftWhole : isWholeCity) ? <Check size={18} strokeWidth={ICON.stroke} color={colors.onLime} /> : null}
               </Pressable>
             ) : null}
 
             {filtered.map(({ area, idx }) => {
-              const active = !isWholeCity && selectedAreas.includes(area.name);
+              const active = multi ? !draftWhole && draftAreas.includes(area.name) : !isWholeCity && selectedAreas.includes(area.name);
               return (
                 <Pressable
                   key={area.name}
-                  onPress={() => {
-                    onToggleArea(area.name, idx);
-                    if (!multi) setOpen(false);
-                  }}
+                  onPress={() => toggleDraftArea(area.name, idx)}
                   style={{
                     flexDirection: "row",
                     alignItems: "center",
@@ -149,7 +197,7 @@ export function AreaDropdown({
             ) : null}
           </View>
         </ScrollView>
-        {multi ? <Btn label="Done" tone="lime" onPress={() => setOpen(false)} /> : null}
+        {multi ? <Btn label={doneLabel} tone="lime" onPress={commitDone} /> : null}
       </Sheet>
     </View>
   );

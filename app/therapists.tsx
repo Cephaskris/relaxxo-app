@@ -58,8 +58,6 @@ export default function TherapistsInArea() {
   nextRef.current = next;
   prevRef.current = prev;
 
-  if (res === undefined) return <Loading />;
-
   const headerTitle =
     loc.selectedAreas.length === 0
       ? loc.city
@@ -97,7 +95,7 @@ export default function TherapistsInArea() {
           {headerTitle}
         </T>
         <T v="label" style={{ textAlign: "center", marginTop: 2 }}>
-          {res.open ? `${list.length} verified therapists available` : "Coming soon"}
+          {res === undefined ? "Loading…" : res.open ? `${list.length} verified therapists available` : "Coming soon"}
         </T>
 
         {/* Location dropdown for this State */}
@@ -106,16 +104,12 @@ export default function TherapistsInArea() {
             city={loc.city}
             selectedAreas={loc.selectedAreas}
             isWholeCity={loc.selectedAreas.length === 0 && loc.source !== "gps"}
-            onSelectWholeCity={() => {
-              loc.setAllAreas();
-              setI(0);
-            }}
-            onToggleArea={(areaName) => {
-              loc.toggleCityArea(areaName);
+            onApply={(next) => {
+              loc.setSelectedAreas(next);
               setI(0);
             }}
             label={`Select a location in ${loc.city}`}
-            hint={`Pick one or more areas in ${loc.city}, or choose Whole of ${loc.city}`}
+            hint={`Pick one or more areas in ${loc.city}, then tap Done`}
           />
         </View>
 
@@ -135,7 +129,9 @@ export default function TherapistsInArea() {
         ) : null}
 
         <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: 20 }}>
-          {!res.open ? (
+          {res === undefined ? (
+            <Loading />
+          ) : !res.open ? (
             <View style={{ alignItems: "center", gap: 12 }}>
               <T v="h2" style={{ textAlign: "center" }}>We're onboarding verified therapists in {loc.city}.</T>
               <Btn label="Are you a therapist? Join" tone="dark" onPress={() => router.push("/auth/sign-in?as=therapist")} />
