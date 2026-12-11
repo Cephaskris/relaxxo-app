@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Map as MapIcon, SlidersHorizontal, Star, Bad
 import { api } from "@/convex/_generated/api";
 import { T, Row, BackBtn, CircleBtn, Btn, Chip, Pill, Placeholder, Loading } from "@/components/ui";
 import { useLoc } from "@/components/LocationProvider";
+import { AreaDropdown } from "@/components/AreaDropdown";
 import { CITIES } from "@/lib/areas";
 import { C, F, ICON } from "@/lib/theme";
 import { naira, minutesLabel } from "@/lib/util";
@@ -99,33 +100,23 @@ export default function TherapistsInArea() {
           {res.open ? `${list.length} verified therapists available` : "Coming soon"}
         </T>
 
-        {/* Streamline by cities in this State */}
-        <View style={{ marginTop: 10 }}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 8, paddingHorizontal: 24 }}
-          >
-            <Chip
-              label={`Whole of ${loc.city}`}
-              active={loc.selectedAreas.length === 0 && loc.source !== "gps"}
-              onPress={() => {
-                loc.setAllAreas();
-                setI(0);
-              }}
-            />
-            {stateAreas.map((a) => (
-              <Chip
-                key={a.name}
-                label={a.name}
-                active={loc.selectedAreas.includes(a.name)}
-                onPress={() => {
-                  loc.toggleCityArea(a.name);
-                  setI(0);
-                }}
-              />
-            ))}
-          </ScrollView>
+        {/* Location dropdown for this State */}
+        <View style={{ marginTop: 12, paddingHorizontal: 24 }}>
+          <AreaDropdown
+            city={loc.city}
+            selectedAreas={loc.selectedAreas}
+            isWholeCity={loc.selectedAreas.length === 0 && loc.source !== "gps"}
+            onSelectWholeCity={() => {
+              loc.setAllAreas();
+              setI(0);
+            }}
+            onToggleArea={(areaName) => {
+              loc.toggleCityArea(areaName);
+              setI(0);
+            }}
+            label={`Select a location in ${loc.city}`}
+            hint={`Pick one or more areas in ${loc.city}, or choose Whole of ${loc.city}`}
+          />
         </View>
 
         {showFilters ? (

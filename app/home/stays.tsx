@@ -10,6 +10,7 @@ import { C, F, ICON } from "@/lib/theme";
 import { naira } from "@/lib/util";
 import { CITIES } from "@/lib/areas";
 import { StateDropdown } from "@/components/StateDropdown";
+import { AreaDropdown } from "@/components/AreaDropdown";
 
 export default function Stays() {
   const loc = useLoc();
@@ -44,28 +45,17 @@ export default function Stays() {
         />
       </View>
 
-      <T v="small" style={{ marginTop: 10, color: C.muted }}>
-        Streamline by city in {loc.city}
-      </T>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, paddingVertical: 6 }}
-      >
-        <Chip
-          label={`Whole of ${loc.city}`}
-          active={loc.selectedAreas.length === 0 && loc.source !== "gps"}
-          onPress={() => loc.setAllAreas()}
+      <View style={{ marginTop: 12 }}>
+        <AreaDropdown
+          city={loc.city}
+          selectedAreas={loc.selectedAreas}
+          isWholeCity={loc.selectedAreas.length === 0 && loc.source !== "gps"}
+          onSelectWholeCity={() => loc.setAllAreas()}
+          onToggleArea={(areaName) => loc.toggleCityArea(areaName)}
+          label={`Location in ${loc.city}`}
+          hint={`Tap above to select a location in ${loc.city}`}
         />
-        {areas.map((a) => (
-          <Chip
-            key={a.name}
-            label={a.name}
-            active={loc.selectedAreas.includes(a.name)}
-            onPress={() => loc.toggleCityArea(a.name)}
-          />
-        ))}
-      </ScrollView>
+      </View>
 
       <View style={{ gap: 14, marginTop: 20 }}>
         {!res.open ? (

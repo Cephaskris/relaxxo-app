@@ -22,6 +22,7 @@ import {
 import { api } from "@/convex/_generated/api";
 import { Btn, Card, Chip, Row, T } from "@/components/ui";
 import { StateDropdown } from "@/components/StateDropdown";
+import { AreaDropdown } from "@/components/AreaDropdown";
 import { useLoc } from "@/components/LocationProvider";
 import { useTheme } from "@/components/ThemeProvider";
 import { CITIES } from "@/lib/areas";
@@ -473,55 +474,31 @@ export function LandingPage() {
       <View style={{ width: "100%", maxWidth: 1200, alignSelf: "center", paddingHorizontal: isWide ? 32 : 20, marginTop: isWide ? 64 : 40, gap: isWide ? 64 : 44 }}>
         {/* ---------- 2. NEIGHBORHOOD EXPLORER ---------- */}
         <View style={{ gap: 18 }}>
-          <Row style={{ justifyContent: "space-between", flexWrap: "wrap", alignItems: "flex-end" }} gap={12}>
-            <View style={{ gap: 4 }}>
-              <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>36 States + Abuja</T>
-              <T v="title">Explore by state & city</T>
+          <View style={{ gap: 4 }}>
+            <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>36 States + Abuja</T>
+            <T v="title">Explore by state & location</T>
+          </View>
+          <View style={{ flexDirection: isWide ? "row" : "column", gap: 14, maxWidth: 720 }}>
+            <View style={{ flex: 1 }}>
+              <StateDropdown
+                label="Select a state"
+                value={selectedCity}
+                onChange={(s) => s && setSelectedCity(s)}
+              />
             </View>
-            <StateDropdown
-              compact
-              value={selectedCity}
-              onChange={(s) => s && setSelectedCity(s)}
-            />
-          </Row>
-
-          <Row style={{ flexWrap: "wrap" }} gap={10}>
-            <Pressable
-              onPress={() => jumpToAllAreas(selectedCity)}
-              style={{
-                backgroundColor: colors.lime,
-                paddingHorizontal: 18,
-                paddingVertical: 14,
-                borderRadius: R.pill,
-                flexDirection: "row",
-                alignItems: "center",
-                gap: 8,
-              }}
-            >
-              <MapPin size={16} strokeWidth={ICON.stroke} color={colors.onLime} />
-              <T style={{ fontFamily: F.medium, fontSize: 15, color: colors.onLime }}>Whole of {selectedCity}</T>
-              <ArrowUpRight size={15} strokeWidth={ICON.stroke} color={colors.onLime} />
-            </Pressable>
-            {areas.map((a, idx) => (
-              <Pressable
-                key={a.name}
-                onPress={() => jumpToArea(selectedCity, idx)}
-                style={{
-                  backgroundColor: C.card,
-                  paddingHorizontal: 18,
-                  paddingVertical: 14,
-                  borderRadius: R.pill,
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 8,
-                }}
-              >
-                <MapPin size={16} strokeWidth={ICON.stroke} color={C.ink} />
-                <T style={{ fontFamily: F.medium, fontSize: 15 }}>{a.name}</T>
-                <ArrowUpRight size={15} strokeWidth={ICON.stroke} color={C.muted} />
-              </Pressable>
-            ))}
-          </Row>
+            <View style={{ flex: 1 }}>
+              <AreaDropdown
+                city={selectedCity}
+                selectedAreas={[]}
+                isWholeCity={false}
+                multi={false}
+                label={`Select a location in ${selectedCity}`}
+                hint={`Choose any area in ${selectedCity} to view available therapists`}
+                onSelectWholeCity={() => jumpToAllAreas(selectedCity)}
+                onToggleArea={(_, idx) => jumpToArea(selectedCity, idx)}
+              />
+            </View>
+          </View>
         </View>
 
         {/* ---------- 3. HOW RELAXXO WORKS (3 STEPS) ---------- */}

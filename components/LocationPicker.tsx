@@ -3,6 +3,7 @@ import { Pressable, View } from "react-native";
 import * as Location from "expo-location";
 import { T, Row, Chip, Btn, ErrorNote, Card } from "@/components/ui";
 import { PlaceSearch } from "@/components/PlaceSearch";
+import { AreaDropdown } from "@/components/AreaDropdown";
 import { CITIES } from "@/lib/areas";
 import { C, F } from "@/lib/theme";
 import { errorMessage } from "@/lib/util";
@@ -117,40 +118,18 @@ export function LocationPicker({
 
   return (
     <View style={{ gap: 10 }}>
-      <Row style={{ justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" }} gap={8}>
-        <View style={{ flex: 1 }}>
-          <T v="label">Cities in {city} State</T>
-          <T v="small" style={{ color: C.muted }}>
-            Choose the whole of {city} or tap multiple cities you cover
-          </T>
-        </View>
-        <Pressable
-          onPress={selectAllAreas}
-          accessibilityRole="button"
-          style={{
-            height: 38,
-            paddingHorizontal: 14,
-            borderRadius: 19,
-            backgroundColor: isAllAreas ? C.lime : C.ink,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <T style={{ fontFamily: F.medium, fontSize: 13, color: isAllAreas ? C.ink : "#FFFFFF" }}>
-            {isAllAreas ? `✓ Whole of ${city} selected` : `Available in whole of ${city}`}
-          </T>
-        </Pressable>
-      </Row>
-      <Row style={{ flexWrap: "wrap" }}>
-        {areas.map((a) => (
-          <Chip
-            key={a.name}
-            label={a.name}
-            active={isAllAreas || selectedCities.includes(a.name)}
-            onPress={() => toggleCity(a)}
-          />
-        ))}
-      </Row>
+      <AreaDropdown
+        city={city}
+        selectedAreas={selectedCities}
+        isWholeCity={isAllAreas}
+        onSelectWholeCity={selectAllAreas}
+        onToggleArea={(areaName) => {
+          const found = areas.find((a) => a.name === areaName);
+          if (found) toggleCity(found);
+        }}
+        label={`Select location(s) in ${city}`}
+        hint={`Choose Whole of ${city} or pick specific areas you cover`}
+      />
       <T v="label" style={{ marginTop: 6 }}>Exact location {exactRequired ? "(required)" : "(recommended)"}</T>
       <Row>
         <Btn label="Use my current location" tone="dark" loading={busy} onPress={gps} style={{ flex: 1 }} />
