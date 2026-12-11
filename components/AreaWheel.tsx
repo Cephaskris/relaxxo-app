@@ -166,7 +166,7 @@ export function AreaWheel({
           justifyContent: "center",
         }}
       >
-        <View style={{ width: 4, height: "100%", borderRadius: 2, backgroundColor: "#DADAD5" }} />
+        <View style={{ width: 4, height: "100%", borderRadius: 2, backgroundColor: C.line }} />
       </Pressable>
 
       {/* Draggable scrollbar thumb + step buttons */}
@@ -180,7 +180,7 @@ export function AreaWheel({
             width: 34,
             height: thumbHeight,
             borderRadius: 17,
-            backgroundColor: C.ink,
+            backgroundColor: C.lime,
             alignItems: "center",
             justifyContent: "space-between",
             paddingVertical: 4,
@@ -189,14 +189,14 @@ export function AreaWheel({
         }
       >
         <Pressable accessibilityLabel="Previous area" onPress={() => onChange(Math.max(0, selected - 1))} style={{ padding: 4 }}>
-          <ChevronUp size={20} strokeWidth={ICON.stroke} color="#FFFFFF" />
+          <ChevronUp size={20} strokeWidth={ICON.stroke} color={C.onLime} />
         </Pressable>
         <Pressable
           accessibilityLabel="Next area"
           onPress={() => onChange(Math.min(names.length - 1, selected + 1))}
           style={{ padding: 4 }}
         >
-          <ChevronDown size={20} strokeWidth={ICON.stroke} color="#FFFFFF" />
+          <ChevronDown size={20} strokeWidth={ICON.stroke} color={C.onLime} />
         </Pressable>
       </View>
     </View>

@@ -3,7 +3,7 @@ import { Image, Pressable, ScrollView, View } from "react-native";
 import { router } from "expo-router";
 import { useConvexAuth, useQuery } from "convex/react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { MapPin, ChevronDown, LocateFixed, Check } from "lucide-react-native";
+import { MapPin, ChevronDown, ChevronsUpDown, LocateFixed, Check } from "lucide-react-native";
 import { api } from "@/convex/_generated/api";
 import { T, Chip, Row, Btn, CircleBtn, Field, ErrorNote } from "@/components/ui";
 import { AreaWheel } from "@/components/AreaWheel";
@@ -184,37 +184,22 @@ export default function ClientHome() {
               <Btn label={`Pick a city in ${loc.city} instead`} tone="light" onPress={() => loc.setAllAreas()} />
             </View>
           ) : (
-            <AreaWheel
-              names={loc.wheelNames}
-              selected={loc.wheelIndex}
-              onChange={(idx) => loc.setWheelIndex(idx)}
-              onSelectActive={openResults}
-              height={300}
-            />
-          )}
-        </View>
-
-        {/* Quick horizontal tabs for "All in {State}" and cities in the State */}
-        <View style={{ gap: 6, marginBottom: 12 }}>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 8, paddingHorizontal: 24 }}
-          >
-            <Chip
-              label={`All in ${loc.city}`}
-              active={loc.wheelIndex === 0 && loc.source !== "gps"}
-              onPress={() => loc.setWheelIndex(0)}
-            />
-            {stateAreas.map((a, idx) => (
-              <Chip
-                key={a.name}
-                label={a.name}
-                active={loc.selectedAreas.includes(a.name)}
-                onPress={() => loc.setWheelIndex(idx + 1)}
+            <View style={{ gap: 6 }}>
+              <Row style={{ paddingHorizontal: 24 }} gap={8}>
+                <ChevronsUpDown size={16} strokeWidth={ICON.stroke} color={colors.lime} />
+                <T v="label" style={{ color: colors.muted }}>
+                  Scroll to choose a specific area in {loc.city}
+                </T>
+              </Row>
+              <AreaWheel
+                names={loc.wheelNames}
+                selected={loc.wheelIndex}
+                onChange={(idx) => loc.setWheelIndex(idx)}
+                onSelectActive={openResults}
+                height={320}
               />
-            ))}
-          </ScrollView>
+            </View>
+          )}
         </View>
 
         <View style={{ paddingHorizontal: 24, paddingBottom: 116 }}>
