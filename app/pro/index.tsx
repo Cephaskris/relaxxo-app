@@ -54,7 +54,7 @@ export default function TherapistDashboard() {
         <Row gap={8}>
           <CircleBtn
             size={44}
-            label={mode === "dark" ? "Switch to Crisp White" : "Switch to Royal Navy"}
+            label={mode === "dark" ? "Switch to Light" : "Switch to Obsidian"}
             onPress={toggle}
             icon={
               mode === "dark" ? (
@@ -120,15 +120,15 @@ export default function TherapistDashboard() {
                 flexGrow: 1,
                 height: 80,
                 borderRadius: 24,
-                backgroundColor: sel ? C.lime : C.card,
-                borderWidth: 2,
-                borderColor: sel ? C.ink : C.card,
+                backgroundColor: sel ? colors.lime : colors.card,
+                borderWidth: sel ? 0 : 1,
+                borderColor: colors.line,
                 justifyContent: "center",
                 paddingHorizontal: 18,
               }}
             >
-              <T style={{ fontFamily: F.medium, fontSize: 18 }}>{o.label}</T>
-              <T v="small" style={{ color: C.ink }}>{o.credits} CC</T>
+              <T style={{ fontFamily: F.medium, fontSize: 18, color: sel ? colors.onLime : colors.ink }}>{o.label}</T>
+              <T v="small" style={{ color: sel ? colors.onLime : colors.muted }}>{o.credits} CC</T>
             </Pressable>
           );
         })}

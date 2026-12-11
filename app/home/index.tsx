@@ -88,7 +88,7 @@ export default function ClientHome() {
         <Row style={{ justifyContent: "space-between", paddingHorizontal: 24, paddingTop: 12 }}>
           <Row gap={10}>
             <Image
-              source={require("../../assets/relaxxo-ng-logo.jpg")}
+              source={require("../../assets/relaxxoo-logo.png")}
               style={{ width: 42, height: 42, borderRadius: 12 }}
             />
             <Pressable
@@ -133,7 +133,7 @@ export default function ClientHome() {
               </Pressable>
             ) : null}
             <CircleBtn
-              label={themeMode === "dark" ? "Switch to Crisp White" : "Switch to Royal Navy"}
+              label={themeMode === "dark" ? "Switch to Light" : "Switch to Obsidian"}
               onPress={toggle}
               icon={
                 themeMode === "dark" ? (

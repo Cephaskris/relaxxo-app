@@ -23,18 +23,18 @@ export function Packs({ returnTo, onSuccess }: { returnTo?: string; onSuccess?: 
             disabled={!!busyPack}
             accessibilityRole="button"
             accessibilityLabel={`Buy ${p.credits} Connection Credits for ${naira(p.priceNaira)}`}
-            style={{ backgroundColor: isBest ? C.lime : C.card, borderRadius: 24, padding: 18 }}
+            style={{ backgroundColor: isBest ? C.lime : C.card, borderRadius: 24, padding: 18, borderWidth: isBest ? 0 : 1, borderColor: C.line }}
           >
             <Row style={{ justifyContent: "space-between" }}>
               <View style={{ gap: 4 }}>
-                <T v="value">{p.credits} CC</T>
-                <T v="small" style={{ color: isBest ? C.ink : C.muted }}>{naira(p.priceNaira / p.credits)} per CC{isBest ? " · best value" : ""}</T>
+                <T v="value" style={{ color: isBest ? C.onLime : C.ink }}>{p.credits} CC</T>
+                <T v="small" style={{ color: isBest ? C.onLime : C.muted }}>{naira(p.priceNaira / p.credits)} per CC{isBest ? " · best value" : ""}</T>
               </View>
-              <View style={{ height: 44, paddingHorizontal: 18, borderRadius: 22, backgroundColor: C.ink, justifyContent: "center" }}>
+              <View style={{ height: 44, paddingHorizontal: 18, borderRadius: 22, backgroundColor: isBest ? "#161616" : C.brand, justifyContent: "center" }}>
                 {busyPack === p.id ? (
-                  <ActivityIndicator color="#FFFFFF" />
+                  <ActivityIndicator color={C.onBrand} />
                 ) : (
-                  <T style={{ color: "#FFFFFF", fontFamily: F.medium }}>{naira(p.priceNaira)}</T>
+                  <T style={{ color: C.onBrand, fontFamily: F.medium }}>{naira(p.priceNaira)}</T>
                 )}
               </View>
             </Row>

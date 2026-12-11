@@ -126,10 +126,10 @@ export function LandingPage() {
               <Row style={{ justifyContent: "space-between" }}>
                 <Row gap={10}>
                   <Image
-                    source={require("../assets/relaxxo-ng-logo.jpg")}
-                    style={{ width: 40, height: 40, borderRadius: 12 }}
+                    source={require("../assets/relaxxoo-wordmark.png")}
+                    style={{ width: 136, height: 36 }}
+                    resizeMode="contain"
                   />
-                  <T style={{ fontFamily: F.semibold, fontSize: 22, color: "#FFFFFF", letterSpacing: -0.5 }}>Relaxxo</T>
                 </Row>
                 <Pressable
                   onPress={() => router.push(primaryDestination() as never)}
@@ -218,12 +218,12 @@ export function LandingPage() {
           >
             <Row gap={14}>
               <Image
-                source={require("../assets/relaxxo-ng-logo.jpg")}
+                source={require("../assets/relaxxoo-logo.png")}
                 style={{ width: 42, height: 42, borderRadius: 12 }}
               />
-              <T style={{ fontFamily: F.semibold, fontSize: 24, letterSpacing: -0.6 }}>Relaxxo</T>
+              <T style={{ fontFamily: F.semibold, fontSize: 24, letterSpacing: -0.6 }}>Relaxxoo</T>
               <View style={{ backgroundColor: C.lime, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 }}>
-                <T style={{ fontFamily: F.medium, fontSize: 12 }}>Lagos · Abuja</T>
+                <T style={{ fontFamily: F.medium, fontSize: 12, color: C.onLime }}>Lagos · Abuja</T>
               </View>
             </Row>
 

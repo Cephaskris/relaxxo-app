@@ -24,7 +24,7 @@ export function AccountScreen({ extra }: { extra?: React.ReactNode }) {
   if (!isAuthenticated || !me) {
     return (
       <Screen>
-        <T v="display">Welcome to{"\n"}Relaxxo</T>
+        <T v="display">Welcome to{"\n"}Relaxxoo</T>
         <T v="label" style={{ marginTop: 8 }}>Verified massage therapists and stays near you.</T>
         <View style={{ gap: 10, marginTop: 24 }}>
           <Btn label="Sign in or create account" arrow onPress={() => router.push("/auth/sign-in")} />
@@ -34,8 +34,8 @@ export function AccountScreen({ extra }: { extra?: React.ReactNode }) {
         <Card style={{ marginTop: 20, gap: 10 }}>
           <T v="label">Appearance</T>
           <Row>
-            <Chip label="Crisp White" active={mode === "light"} onPress={() => setMode("light")} />
-            <Chip label="Royal Navy" active={mode === "dark"} onPress={() => setMode("dark")} />
+            <Chip label="Obsidian Red" active={mode === "dark"} onPress={() => setMode("dark")} />
+            <Chip label="Light" active={mode === "light"} onPress={() => setMode("light")} />
           </Row>
         </Card>
       </Screen>
@@ -99,8 +99,8 @@ export function AccountScreen({ extra }: { extra?: React.ReactNode }) {
       <Card style={{ marginTop: 20, gap: 10 }}>
         <T v="label">Appearance</T>
         <Row>
-          <Chip label="Crisp White" active={mode === "light"} onPress={() => setMode("light")} />
-          <Chip label="Royal Navy" active={mode === "dark"} onPress={() => setMode("dark")} />
+          <Chip label="Obsidian Red" active={mode === "dark"} onPress={() => setMode("dark")} />
+          <Chip label="Light" active={mode === "light"} onPress={() => setMode("light")} />
         </Row>
       </Card>
 

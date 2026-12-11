@@ -13,8 +13,8 @@ type ThemeCtx = {
 };
 
 const ThemeContext = createContext<ThemeCtx>({
-  mode: "light",
-  colors: PALETTES.light,
+  mode: "dark",
+  colors: PALETTES.dark,
   setMode: () => {},
   toggle: () => {},
 });
@@ -28,7 +28,7 @@ function readInitialMode(): ThemeMode {
       // ignore
     }
   }
-  return "light";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
@@ -79,3 +79,4 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 export function useTheme() {
   return useContext(ThemeContext);
 }
+

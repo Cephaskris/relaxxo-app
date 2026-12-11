@@ -59,10 +59,10 @@ export default function SignIn() {
       <View style={{ marginTop: 24, gap: 10 }}>
         <Row gap={10}>
           <Image
-            source={require("../../assets/relaxxo-ng-logo.jpg")}
+            source={require("../../assets/relaxxoo-logo.png")}
             style={{ width: 44, height: 44, borderRadius: 14 }}
           />
-          <T v="label" style={{ fontSize: 15 }}>RELAXXO.NG</T>
+          <T v="label" style={{ fontSize: 15 }}>RELAXXOO</T>
         </Row>
         <T v="display">
           {flow === "signIn" ? "Welcome\nback" : "Create your\naccount"}

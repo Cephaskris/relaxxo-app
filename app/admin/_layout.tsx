@@ -52,8 +52,8 @@ export default function AdminLayout() {
             onPress={() => router.push(n.href as never)}
             style={{ flexDirection: "row", alignItems: "center", gap: 12, height: 52, paddingHorizontal: 14, borderRadius: 26, backgroundColor: active ? C.lime : "transparent" }}
           >
-            <n.Icon size={22} strokeWidth={ICON.stroke} color={C.ink} />
-            <T>{n.label}</T>
+            <n.Icon size={22} strokeWidth={ICON.stroke} color={active ? C.onLime : C.ink} />
+            <T style={{ color: active ? C.onLime : C.ink, fontFamily: active ? F.medium : F.regular }}>{n.label}</T>
           </Pressable>
         );
       })}

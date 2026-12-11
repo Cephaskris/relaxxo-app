@@ -1,46 +1,46 @@
-// Relaxxo design tokens — Ice White (#F5FEFF) + Powder Blue (#AAC0E1) + Deep Royal Navy (#0E2F76)
-// and Royal Navy dark mode.
+// Relaxxoo design tokens — Obsidian (#161616) + Crimson (#DA0D12) + Deep Burgundy (#80060B)
+// + Charcoal (#424141) + Stone (#666362) + Silver (#CBCAC8).
 
 export type ThemeMode = "light" | "dark";
 
 export const PALETTES = {
-  light: {
-    bg: "#F5FEFF",
-    card: "#FFFFFF",
-    ink: "#0E2F76",
-    brand: "#0E2F76",
-    muted: "#475D82",
-    line: "#D2E0F2",
-    soft: "#E4EEFA",
-    lime: "#AAC0E1",
-    accent: "#0E2F76",
-    goldSoft: "#0E2F76",
-    nav: "#EAF2FC",
-    danger: "#B4381F",
-    dangerSoft: "#FBE9E4",
-    success: "#0E2F76",
-    onLime: "#0E2F76",
-    onBrand: "#F5FEFF",
-    placeholder: ["#0E2F76", "#AAC0E1", "#224CA8", "#475D82"],
-  },
   dark: {
-    bg: "#081B4B",
-    card: "#0E2F76",
-    ink: "#F5FEFF",
-    brand: "#224CA8",
-    muted: "#B8CBE8",
-    line: "#24499B",
-    soft: "#183D8F",
-    lime: "#AAC0E1",
-    accent: "#AAC0E1",
-    goldSoft: "#F5FEFF",
-    nav: "#06143A",
-    danger: "#F87171",
-    dangerSoft: "#3F1D1D",
-    success: "#AAC0E1",
-    onLime: "#0E2F76",
-    onBrand: "#F5FEFF",
-    placeholder: ["#224CA8", "#AAC0E1", "#0E2F76", "#183D8F"],
+    bg: "#161616",
+    card: "#222121",
+    ink: "#FFFFFF",
+    brand: "#80060B",
+    muted: "#CBCAC8",
+    line: "#424141",
+    soft: "#2E2D2D",
+    lime: "#DA0D12",
+    accent: "#DA0D12",
+    goldSoft: "#FFFFFF",
+    nav: "#1E1D1D",
+    danger: "#FF6B6B",
+    dangerSoft: "#3B1517",
+    success: "#22C55E",
+    onLime: "#FFFFFF",
+    onBrand: "#FFFFFF",
+    placeholder: ["#80060B", "#424141", "#DA0D12", "#666362"],
+  },
+  light: {
+    bg: "#F7F6F5",
+    card: "#FFFFFF",
+    ink: "#161616",
+    brand: "#161616",
+    muted: "#666362",
+    line: "#CBCAC8",
+    soft: "#ECEBE9",
+    lime: "#DA0D12",
+    accent: "#80060B",
+    goldSoft: "#80060B",
+    nav: "#EAE9E7",
+    danger: "#80060B",
+    dangerSoft: "#FBE9EA",
+    success: "#166534",
+    onLime: "#FFFFFF",
+    onBrand: "#FFFFFF",
+    placeholder: ["#161616", "#80060B", "#424141", "#666362"],
   },
 } as const;
 
@@ -64,7 +64,7 @@ export type ThemeColors = {
   placeholder: readonly string[];
 };
 
-export const C: ThemeColors = { ...PALETTES.light };
+export const C: ThemeColors = { ...PALETTES.dark };
 
 export const F = {
   light: "Outfit_300Light",
