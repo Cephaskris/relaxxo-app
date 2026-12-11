@@ -18,15 +18,19 @@ export function AreaWheel({
   onSelectActive?: () => void;
   height?: number;
 }) {
-  const cx = -150;
+  const scale = Math.min(1, Math.max(0.68, height / 300));
+  const cx = Math.round(-150 * scale);
   const cy = height / 2;
-  const R = 236;
-  const step = 12;
+  const R = Math.round(236 * scale);
+  const step = height < 240 ? 13 : 12;
+  const maxK = height < 200 ? 2 : height < 270 ? 3 : 4;
+  const selFont = Math.round(40 * scale);
+  const itemFont = Math.round(25 * scale);
 
-  const trackTop = 30;
-  const trackBottom = 30;
-  const thumbHeight = 80;
-  const trackHeight = height - trackTop - trackBottom;
+  const trackTop = Math.max(16, Math.round(height * 0.1));
+  const trackBottom = trackTop;
+  const thumbHeight = Math.max(58, Math.min(76, Math.round(height * 0.28)));
+  const trackHeight = Math.max(thumbHeight + 12, height - trackTop - trackBottom);
   const maxTravel = Math.max(1, trackHeight - thumbHeight);
   const maxIndex = Math.max(1, names.length - 1);
   const thumbTop = trackTop + (selected / maxIndex) * maxTravel;
@@ -103,14 +107,16 @@ export function AreaWheel({
       />
       {names.map((name, i) => {
         const k = i - selected;
-        if (Math.abs(k) > 4) return null;
+        if (Math.abs(k) > maxK) return null;
         const deg = k * step;
         const rad = (deg * Math.PI) / 180;
         const x = cx + R * Math.cos(rad) + 18;
         const y = cy + R * Math.sin(rad);
         const isSel = k === 0;
-        const opacity = [1, 0.5, 0.32, 0.2, 0.1][Math.abs(k)];
-        const fontSize = isSel ? 40 : 26;
+        const opacity = [1, 0.5, 0.3, 0.16, 0.08][Math.abs(k)] ?? 0;
+        const fontSize = isSel ? selFont : itemFont;
+        // Hide items that would clip against the top or bottom boundary.
+        if (y - fontSize * 0.7 < 6 || y + fontSize * 0.7 > height - 6) return null;
         return (
           <Pressable
             key={name}

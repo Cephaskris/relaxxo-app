@@ -197,7 +197,7 @@ export default function ClientHome() {
 
         {/* Scroll Dialer for Cities in the Selected State (dynamically sized to available viewport height) */}
         <View
-          style={{ flex: 1, minHeight: 0, overflow: "hidden", justifyContent: "center" }}
+          style={{ flex: 1, minHeight: 0, overflow: "hidden", justifyContent: "center", marginVertical: 8 }}
           onLayout={(e) => {
             const h = Math.floor(e.nativeEvent.layout.height);
             if (h > 0) setWheelAreaH(h);
@@ -215,7 +215,7 @@ export default function ClientHome() {
               selected={loc.wheelIndex}
               onChange={(idx) => loc.setWheelIndex(idx)}
               onSelectActive={openResults}
-              height={Math.max(160, Math.min(340, wheelAreaH))}
+              height={Math.max(150, Math.min(320, wheelAreaH))}
             />
           )}
         </View>
