@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Image, Pressable, ScrollView, View } from "react-native";
+import { Image, Pressable, ScrollView, useWindowDimensions, View } from "react-native";
 import { router } from "expo-router";
 import { useConvexAuth, useQuery } from "convex/react";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -16,6 +16,8 @@ import { C, F, ICON } from "@/lib/theme";
 import { errorMessage } from "@/lib/util";
 
 export default function ClientHome() {
+  const { height: winH } = useWindowDimensions();
+  const isShort = winH < 740;
   const loc = useLoc();
   const { colors } = useTheme();
   const { isAuthenticated } = useConvexAuth();
@@ -24,6 +26,7 @@ export default function ClientHome() {
   const [stateFilter, setStateFilter] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [wheelAreaH, setWheelAreaH] = useState(260);
   const stateAreas = CITIES[loc.city] ?? CITIES.Lagos;
 
   const isWholeState = loc.source === "all" || (loc.source === "area" && loc.selectedAreas.length === 0);
@@ -135,11 +138,19 @@ export default function ClientHome() {
           </Row>
         </Row>
 
-        <T v="display" style={{ paddingHorizontal: 24, marginTop: 18 }}>
+        <T
+          v="display"
+          style={{
+            paddingHorizontal: 24,
+            marginTop: isShort ? 10 : 18,
+            fontSize: isShort ? 32 : 38,
+            lineHeight: isShort ? 36 : 42,
+          }}
+        >
           Find your calm,{"\n"}close to you
         </T>
 
-        <Row style={{ paddingHorizontal: 24, marginTop: 14, flexWrap: "wrap" }}>
+        <Row style={{ paddingHorizontal: 24, marginTop: isShort ? 10 : 14, flexWrap: "wrap" }}>
           <Chip
             label="Therapists"
             active={mode === "therapists"}
@@ -175,8 +186,23 @@ export default function ClientHome() {
           </View>
         ) : null}
 
-        {/* Scroll Dialer for Cities in the Selected State (with "All in {State}" at index 0) */}
-        <View style={{ flex: 1, justifyContent: "center", minHeight: 270 }}>
+        {loc.source !== "gps" && loc.source !== "search" ? (
+          <Row style={{ paddingHorizontal: 24, marginTop: isShort ? 12 : 18 }} gap={8}>
+            <ChevronsUpDown size={16} strokeWidth={ICON.stroke} color={colors.lime} />
+            <T v="label" style={{ color: colors.muted }}>
+              Scroll to choose a specific area in {loc.city}
+            </T>
+          </Row>
+        ) : null}
+
+        {/* Scroll Dialer for Cities in the Selected State (dynamically sized to available viewport height) */}
+        <View
+          style={{ flex: 1, minHeight: 0, overflow: "hidden", justifyContent: "center" }}
+          onLayout={(e) => {
+            const h = Math.floor(e.nativeEvent.layout.height);
+            if (h > 0) setWheelAreaH(h);
+          }}
+        >
           {loc.source === "gps" || loc.source === "search" ? (
             <View style={{ paddingHorizontal: 24, gap: 10 }}>
               <T v="label">Searching around</T>
@@ -184,25 +210,17 @@ export default function ClientHome() {
               <Btn label={`Pick a city in ${loc.city} instead`} tone="light" onPress={() => loc.setAllAreas()} />
             </View>
           ) : (
-            <View style={{ gap: 6 }}>
-              <Row style={{ paddingHorizontal: 24 }} gap={8}>
-                <ChevronsUpDown size={16} strokeWidth={ICON.stroke} color={colors.lime} />
-                <T v="label" style={{ color: colors.muted }}>
-                  Scroll to choose a specific area in {loc.city}
-                </T>
-              </Row>
-              <AreaWheel
-                names={loc.wheelNames}
-                selected={loc.wheelIndex}
-                onChange={(idx) => loc.setWheelIndex(idx)}
-                onSelectActive={openResults}
-                height={320}
-              />
-            </View>
+            <AreaWheel
+              names={loc.wheelNames}
+              selected={loc.wheelIndex}
+              onChange={(idx) => loc.setWheelIndex(idx)}
+              onSelectActive={openResults}
+              height={Math.max(160, Math.min(340, wheelAreaH))}
+            />
           )}
         </View>
 
-        <View style={{ paddingHorizontal: 24, paddingBottom: 116 }}>
+        <View style={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: isShort ? 92 : 104 }}>
           <Btn label={cta} arrow disabled={!data?.open} onPress={openResults} />
         </View>
       </View>
