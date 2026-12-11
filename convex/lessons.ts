@@ -1,6 +1,6 @@
 import { v, ConvexError } from "convex/values";
 import { mutation, query } from "./_generated/server";
-import { cleanText, requireRole } from "./lib/helpers";
+import { cleanText, requireRole, requireUser } from "./lib/helpers";
 
 export const LESSON_CATEGORIES = [
   "Swedish Massage",
@@ -20,6 +20,10 @@ const levelV = v.union(v.literal("Beginner"), v.literal("Intermediate"), v.liter
 export const listPublic = query({
   args: { category: v.optional(v.string()) },
   handler: async (ctx, { category }) => {
+    const user = await requireUser(ctx);
+    if (user.role !== "therapist" && user.role !== "admin") {
+      throw new ConvexError("Massage School is only available to therapists");
+    }
     const rows = await ctx.db
       .query("lessons")
       .withIndex("by_published", (q) => q.eq("published", true))

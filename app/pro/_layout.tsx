@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { Redirect, Tabs } from "expo-router";
 import { useConvexAuth, useQuery } from "convex/react";
-import { Home, MessageCircle, ListChecks, Wallet } from "lucide-react-native";
+import { Home, MessageCircle, ListChecks, GraduationCap, Wallet } from "lucide-react-native";
 import { api } from "@/convex/_generated/api";
 import { makeFloatingNav, initialsOf } from "@/components/FloatingNav";
 import { Loading } from "@/components/ui";
@@ -16,6 +16,7 @@ export default function TherapistTabs() {
         { name: "index", label: "Dashboard", Icon: Home },
         { name: "inbox", label: "Inbox", Icon: MessageCircle },
         { name: "services", label: "Services", Icon: ListChecks },
+        { name: "school", label: "School", Icon: GraduationCap },
         { name: "wallet", label: "Wallet", Icon: Wallet },
         { name: "account", label: "Account", initials },
       ]),

@@ -279,9 +279,6 @@ export function LandingPage() {
               <Pressable onPress={() => router.push("/home/stays")}>
                 <T style={{ fontFamily: F.medium, fontSize: 14 }}>Available Stays</T>
               </Pressable>
-              <Pressable onPress={() => router.push("/home/school")}>
-                <T style={{ fontFamily: F.medium, fontSize: 14 }}>Massage School</T>
-              </Pressable>
               <Pressable onPress={() => router.push("/auth/sign-in?as=therapist")}>
                 <T style={{ fontFamily: F.medium, fontSize: 14 }}>For Therapists</T>
               </Pressable>
@@ -550,22 +547,13 @@ export function LandingPage() {
               <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>Wellness menu</T>
               <T v="title">Types of massage on Relaxxoo</T>
             </View>
-            <Row gap={10} style={{ flexWrap: "wrap" }}>
-              <Pressable
-                onPress={() => router.push("/home/school")}
-                style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.lime, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill }}
-              >
-                <T style={{ fontFamily: F.medium, fontSize: 14, color: colors.onLime }}>Learn in Massage School</T>
-                <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.onLime} />
-              </Pressable>
-              <Pressable
-                onPress={() => router.push("/therapists")}
-                style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill }}
-              >
-                <T style={{ fontFamily: F.medium, fontSize: 14 }}>See all online therapists</T>
-                <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.ink} />
-              </Pressable>
-            </Row>
+            <Pressable
+              onPress={() => router.push("/therapists")}
+              style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill }}
+            >
+              <T style={{ fontFamily: F.medium, fontSize: 14 }}>See all online therapists</T>
+              <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.ink} />
+            </Pressable>
           </Row>
 
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14 }}>
