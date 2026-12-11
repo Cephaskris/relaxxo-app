@@ -22,6 +22,7 @@ import {
 import { api } from "@/convex/_generated/api";
 import { Btn, Card, Chip, Row, T } from "@/components/ui";
 import { useLoc } from "@/components/LocationProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import { CITIES, CITY_NAMES } from "@/lib/areas";
 import { C, F, ICON, R } from "@/lib/theme";
 import { naira } from "@/lib/util";
@@ -54,8 +55,17 @@ const FAQS = [
 ];
 
 export function LandingPage() {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const { colors } = useTheme();
   const isWide = width >= 860;
+  const heroH = Math.max(height, isWide ? 560 : 540);
+  const mobileCompact = !isWide && heroH < 720;
+  const mobileTight = !isWide && heroH < 630;
+  const deskShort = isWide && heroH < 780;
+  const deskTight = isWide && heroH < 670;
+  const deskHeadlineSize = heroH >= 900 ? 60 : heroH >= 780 ? 50 : heroH >= 670 ? 42 : 34;
+  const deskHeadlineLH = Math.round(deskHeadlineSize * 1.08);
+  const deskPortraitMaxW = Math.min(460, Math.max(280, Math.round((heroH - 130) * 0.62)));
   const loc = useLoc();
   const { isAuthenticated } = useConvexAuth();
   const me = useQuery(api.users.me, isAuthenticated ? {} : "skip");
@@ -97,9 +107,9 @@ export function LandingPage() {
       contentContainerStyle={{ paddingBottom: 80 }}
       showsVerticalScrollIndicator
     >
-      {/* ---------- 1. HERO SECTION (9:16 Full-Bleed on Mobile / Split Editorial on Desktop) ---------- */}
+      {/* ---------- 1. HERO SECTION (Fits 100% Viewport on Any Screen Size) ---------- */}
       {!isWide ? (
-        <View style={{ minHeight: 740, height: "100vh" as never, maxHeight: 920, backgroundColor: C.ink, position: "relative" }}>
+        <View style={{ height: heroH, backgroundColor: "#161616", position: "relative", overflow: "hidden" }}>
           <Image
             source={HERO_PORTRAIT}
             resizeMode="cover"
@@ -121,20 +131,30 @@ export function LandingPage() {
           </View>
 
           <SafeAreaView style={{ flex: 1 }} edges={["top", "bottom"]}>
-            <View style={{ flex: 1, width: "100%", maxWidth: 540, alignSelf: "center", padding: 24, justifyContent: "space-between" }}>
+            <View
+              style={{
+                flex: 1,
+                width: "100%",
+                maxWidth: 540,
+                alignSelf: "center",
+                paddingHorizontal: mobileTight ? 18 : 24,
+                paddingVertical: mobileTight ? 14 : mobileCompact ? 18 : 24,
+                justifyContent: "space-between",
+              }}
+            >
               {/* Top Bar */}
               <Row style={{ justifyContent: "space-between" }}>
                 <Row gap={10}>
                   <Image
                     source={require("../assets/relaxxoo-wordmark.png")}
-                    style={{ width: 136, height: 36 }}
+                    style={{ width: mobileTight ? 116 : 136, height: mobileTight ? 30 : 36 }}
                     resizeMode="contain"
                   />
                 </Row>
                 <Pressable
                   onPress={() => router.push(primaryDestination() as never)}
                   style={{
-                    height: 40,
+                    height: mobileTight ? 36 : 40,
                     paddingHorizontal: 16,
                     borderRadius: 20,
                     backgroundColor: "rgba(255,255,255,0.18)",
@@ -149,13 +169,13 @@ export function LandingPage() {
               </Row>
 
               {/* Headline */}
-              <View style={{ gap: 12, marginTop: -20 }}>
+              <View style={{ gap: mobileTight ? 8 : 12 }}>
                 <T
                   v="display"
                   style={{
                     color: "#FFFFFF",
-                    fontSize: 40,
-                    lineHeight: 44,
+                    fontSize: mobileTight ? 30 : mobileCompact ? 34 : 40,
+                    lineHeight: mobileTight ? 34 : mobileCompact ? 38 : 44,
                     textShadowColor: "rgba(0, 0, 0, 0.55)",
                     textShadowOffset: { width: 0, height: 2 },
                     textShadowRadius: 8,
@@ -166,8 +186,8 @@ export function LandingPage() {
                 <T
                   v="body"
                   style={{
-                    fontSize: 16,
-                    lineHeight: 23,
+                    fontSize: mobileTight ? 14 : 15,
+                    lineHeight: mobileTight ? 20 : 22,
                     color: "rgba(255, 255, 255, 0.92)",
                     textShadowColor: "rgba(0, 0, 0, 0.5)",
                     textShadowOffset: { width: 0, height: 1 },
@@ -179,22 +199,29 @@ export function LandingPage() {
               </View>
 
               {/* Bottom CTA Cluster */}
-              <View style={{ gap: 12 }}>
-                <Btn label="Find a therapist or stay" tone="lime" arrow onPress={() => router.push("/home")} />
+              <View style={{ gap: mobileTight ? 8 : 12 }}>
+                <Btn
+                  label="Find a therapist or stay"
+                  tone="lime"
+                  arrow
+                  style={mobileTight ? { height: 52 } : undefined}
+                  onPress={() => router.push("/home")}
+                />
                 <Btn
                   label={isAuthenticated ? "Open my account" : "Log in"}
                   tone="light"
+                  style={mobileTight ? { height: 50 } : undefined}
                   onPress={() => router.push(primaryDestination() as never)}
                 />
-                <Row style={{ justifyContent: "center", marginTop: 8 }} gap={20}>
+                <Row style={{ justifyContent: "center", marginTop: mobileTight ? 2 : 6 }} gap={20}>
                   <Pressable onPress={() => router.push("/auth/sign-in?as=therapist")} accessibilityRole="link">
-                    <T style={{ fontFamily: F.medium, fontSize: 14, color: "#FFFFFF", textDecorationLine: "underline" }}>
+                    <T style={{ fontFamily: F.medium, fontSize: mobileTight ? 13 : 14, color: "#FFFFFF", textDecorationLine: "underline" }}>
                       Join as a Therapist
                     </T>
                   </Pressable>
                   <T v="small" style={{ color: "rgba(255, 255, 255, 0.7)" }}>·</T>
                   <Pressable onPress={() => router.push("/auth/sign-in?as=hotel")} accessibilityRole="link">
-                    <T style={{ fontFamily: F.medium, fontSize: 14, color: "#FFFFFF", textDecorationLine: "underline" }}>
+                    <T style={{ fontFamily: F.medium, fontSize: mobileTight ? 13 : 14, color: "#FFFFFF", textDecorationLine: "underline" }}>
                       List your Hotel
                     </T>
                   </Pressable>
@@ -204,41 +231,54 @@ export function LandingPage() {
           </SafeAreaView>
         </View>
       ) : (
-        /* Desktop Navigation + Split Editorial Hero */
-        <View style={{ width: "100%", maxWidth: 1200, alignSelf: "center", paddingHorizontal: 32, paddingTop: 24 }}>
+        /* Desktop Navigation + Split Editorial Hero (Fits 100% Viewport) */
+        <View
+          style={{
+            height: heroH,
+            width: "100%",
+            maxWidth: 1200,
+            alignSelf: "center",
+            paddingHorizontal: 32,
+            paddingTop: deskTight ? 12 : 20,
+            paddingBottom: deskTight ? 14 : 24,
+            overflow: "hidden",
+          }}
+        >
           {/* Top Navigation Bar */}
           <Row
             style={{
               justifyContent: "space-between",
-              backgroundColor: C.card,
-              paddingHorizontal: 24,
-              paddingVertical: 14,
+              backgroundColor: colors.card,
+              borderWidth: 1,
+              borderColor: colors.line,
+              paddingHorizontal: 22,
+              paddingVertical: deskTight ? 10 : 12,
               borderRadius: R.pill,
             }}
           >
             <Row gap={14}>
               <Image
                 source={require("../assets/relaxxoo-logo.png")}
-                style={{ width: 42, height: 42, borderRadius: 12 }}
+                style={{ width: deskTight ? 36 : 40, height: deskTight ? 36 : 40, borderRadius: 10 }}
               />
-              <T style={{ fontFamily: F.semibold, fontSize: 24, letterSpacing: -0.6 }}>Relaxxoo</T>
-              <View style={{ backgroundColor: C.lime, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 }}>
-                <T style={{ fontFamily: F.medium, fontSize: 12, color: C.onLime }}>Lagos · Abuja</T>
+              <T style={{ fontFamily: F.semibold, fontSize: 22, letterSpacing: -0.6 }}>Relaxxoo</T>
+              <View style={{ backgroundColor: colors.lime, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 20 }}>
+                <T style={{ fontFamily: F.medium, fontSize: 12, color: colors.onLime }}>Lagos · Abuja</T>
               </View>
             </Row>
 
-            <Row gap={28}>
+            <Row gap={24}>
               <Pressable onPress={() => router.push("/home")}>
-                <T style={{ fontFamily: F.medium, fontSize: 15 }}>Explore Therapists</T>
+                <T style={{ fontFamily: F.medium, fontSize: 14 }}>Explore Therapists</T>
               </Pressable>
               <Pressable onPress={() => router.push("/home/stays")}>
-                <T style={{ fontFamily: F.medium, fontSize: 15 }}>Available Stays</T>
+                <T style={{ fontFamily: F.medium, fontSize: 14 }}>Available Stays</T>
               </Pressable>
               <Pressable onPress={() => router.push("/auth/sign-in?as=therapist")}>
-                <T style={{ fontFamily: F.medium, fontSize: 15 }}>For Therapists</T>
+                <T style={{ fontFamily: F.medium, fontSize: 14 }}>For Therapists</T>
               </Pressable>
               <Pressable onPress={() => router.push("/auth/sign-in?as=hotel")}>
-                <T style={{ fontFamily: F.medium, fontSize: 15 }}>For Hotels</T>
+                <T style={{ fontFamily: F.medium, fontSize: 14 }}>For Hotels</T>
               </Pressable>
             </Row>
 
@@ -246,10 +286,12 @@ export function LandingPage() {
               <Pressable
                 onPress={() => router.push(primaryDestination() as never)}
                 style={{
-                  height: 46,
-                  paddingHorizontal: 20,
-                  borderRadius: 23,
-                  backgroundColor: C.bg,
+                  height: deskTight ? 40 : 44,
+                  paddingHorizontal: 18,
+                  borderRadius: 22,
+                  backgroundColor: colors.bg,
+                  borderWidth: 1,
+                  borderColor: colors.line,
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -259,72 +301,100 @@ export function LandingPage() {
               <Pressable
                 onPress={() => router.push("/home")}
                 style={{
-                  height: 46,
-                  paddingHorizontal: 22,
-                  borderRadius: 23,
-                  backgroundColor: C.ink,
+                  height: deskTight ? 40 : 44,
+                  paddingHorizontal: 20,
+                  borderRadius: 22,
+                  backgroundColor: colors.lime,
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <T style={{ fontFamily: F.medium, fontSize: 14, color: "#FFFFFF" }}>Browse now</T>
+                <T style={{ fontFamily: F.medium, fontSize: 14, color: colors.onLime }}>Browse now</T>
               </Pressable>
             </Row>
           </Row>
 
-          {/* Hero Split Content */}
-          <Row style={{ marginTop: 32, gap: 36, alignItems: "stretch" }}>
+          {/* Hero Split Content — flex: 1 fills exact remaining viewport height */}
+          <Row style={{ flex: 1, minHeight: 0, marginTop: deskTight ? 14 : deskShort ? 20 : 28, gap: 32, alignItems: "stretch" }}>
             {/* Left Column: Copy + CTAs + Trust Metrics */}
-            <View style={{ flex: 1.15, justifyContent: "space-between", paddingVertical: 16, gap: 28 }}>
-              <View style={{ gap: 18 }}>
+            <View style={{ flex: 1.15, justifyContent: "space-between", paddingVertical: deskTight ? 4 : 8, gap: deskTight ? 10 : 18 }}>
+              <View style={{ gap: deskTight ? 10 : deskShort ? 12 : 16 }}>
                 <Row gap={10}>
-                  <View style={{ backgroundColor: C.card, paddingHorizontal: 14, paddingVertical: 8, borderRadius: R.pill, flexDirection: "row", alignItems: "center", gap: 6 }}>
-                    <BadgeCheck size={16} strokeWidth={ICON.stroke} color={C.ink} />
+                  <View style={{ backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 14, paddingVertical: deskTight ? 6 : 8, borderRadius: R.pill, flexDirection: "row", alignItems: "center", gap: 6 }}>
+                    <BadgeCheck size={16} strokeWidth={ICON.stroke} color={colors.lime} />
                     <T style={{ fontFamily: F.medium, fontSize: 13 }}>100% ID & Selfie Verified</T>
                   </View>
-                  <View style={{ backgroundColor: C.lime, paddingHorizontal: 14, paddingVertical: 8, borderRadius: R.pill }}>
-                    <T style={{ fontFamily: F.medium, fontSize: 13 }}>Live in Lagos & Abuja</T>
+                  <View style={{ backgroundColor: colors.lime, paddingHorizontal: 14, paddingVertical: deskTight ? 6 : 8, borderRadius: R.pill }}>
+                    <T style={{ fontFamily: F.medium, fontSize: 13, color: colors.onLime }}>Live in Lagos & Abuja</T>
                   </View>
                 </Row>
 
-                <T style={{ fontFamily: F.regular, fontSize: 64, lineHeight: 68, letterSpacing: -2.2 }}>
+                <T style={{ fontFamily: F.regular, fontSize: deskHeadlineSize, lineHeight: deskHeadlineLH, letterSpacing: deskTight ? -1.4 : -2.0 }}>
                   Verified massage{"\n"}therapists & stays{"\n"}near you.
                 </T>
 
-                <T v="label" style={{ fontSize: 18, lineHeight: 26, maxWidth: 520, color: C.muted }}>
+                <T v="label" style={{ fontSize: deskTight ? 14 : deskShort ? 16 : 18, lineHeight: deskTight ? 20 : 25, maxWidth: 520, color: colors.muted }}>
                   Skip middleman agencies and endless waiting. Browse online massage therapists for home or studio sessions, or discover boutique stays with free rooms right now.
                 </T>
               </View>
 
-              <View style={{ gap: 14, maxWidth: 460 }}>
-                <Btn label="Find a therapist or stay" tone="lime" arrow onPress={() => router.push("/home")} />
+              <View style={{ gap: deskTight ? 8 : 12, maxWidth: 460 }}>
+                <Btn
+                  label="Find a therapist or stay"
+                  tone="lime"
+                  arrow
+                  style={deskTight ? { height: 52 } : undefined}
+                  onPress={() => router.push("/home")}
+                />
                 <Row gap={12}>
                   <View style={{ flex: 1 }}>
-                    <Btn label="Join as a Therapist" tone="dark" onPress={() => router.push("/auth/sign-in?as=therapist")} />
+                    <Btn
+                      label="Join as a Therapist"
+                      tone="dark"
+                      style={deskTight ? { height: 48 } : undefined}
+                      onPress={() => router.push("/auth/sign-in?as=therapist")}
+                    />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Btn label="List your Hotel" tone="light" onPress={() => router.push("/auth/sign-in?as=hotel")} />
+                    <Btn
+                      label="List your Hotel"
+                      tone="light"
+                      style={deskTight ? { height: 48 } : undefined}
+                      onPress={() => router.push("/auth/sign-in?as=hotel")}
+                    />
                   </View>
                 </Row>
               </View>
 
               {/* Stats Row */}
-              <Row gap={16} style={{ flexWrap: "wrap" }}>
+              <Row gap={12}>
                 {[
                   { value: "< 2 min", label: "Direct chat & WhatsApp unlock" },
                   { value: "100%", label: "ID & live selfie vetted" },
                   { value: "0% cut", label: "Direct rates with providers" },
                 ].map((s) => (
-                  <Card key={s.label} style={{ flex: 1, minWidth: 150, padding: 18, gap: 4 }}>
-                    <T style={{ fontFamily: F.semibold, fontSize: 24, letterSpacing: -0.5 }}>{s.value}</T>
-                    <T v="small">{s.label}</T>
+                  <Card key={s.label} style={{ flex: 1, padding: deskTight ? 12 : deskShort ? 14 : 18, gap: 4 }}>
+                    <T style={{ fontFamily: F.semibold, fontSize: deskTight ? 18 : deskShort ? 20 : 24, letterSpacing: -0.5 }}>{s.value}</T>
+                    <T v="small" numberOfLines={2}>{s.label}</T>
                   </Card>
                 ))}
               </Row>
             </View>
 
-            {/* Right Column: 9:16 Portrait Visual Frame */}
-            <View style={{ width: 400, aspectRatio: 9 / 16, borderRadius: 32, overflow: "hidden", backgroundColor: C.ink, padding: 6, position: "relative" }}>
+            {/* Right Column: Dynamic Portrait Visual Frame (expands/compresses to viewport height) */}
+            <View
+              style={{
+                width: deskPortraitMaxW,
+                height: "100%",
+                borderRadius: 32,
+                overflow: "hidden",
+                backgroundColor: colors.card,
+                borderWidth: 1,
+                borderColor: colors.line,
+                padding: 6,
+                position: "relative",
+              }}
+            >
               <View style={{ flex: 1, borderRadius: 26, overflow: "hidden" }}>
                 <Image
                   source={HERO_PORTRAIT}
@@ -350,39 +420,41 @@ export function LandingPage() {
                     position: "absolute",
                     top: 16,
                     left: 16,
-                    backgroundColor: "rgba(20,20,20,0.78)",
+                    backgroundColor: "rgba(22,22,22,0.82)",
                     paddingHorizontal: 14,
                     paddingVertical: 8,
                     borderRadius: 20,
                   }}
                   gap={8}
                 >
-                  <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: C.lime }} />
+                  <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.lime }} />
                   <T style={{ color: "#FFFFFF", fontFamily: F.medium, fontSize: 13 }}>Online now · Ikoyi & Maitama</T>
                 </Row>
 
                 <View
                   style={{
                     position: "absolute",
-                    bottom: 16,
-                    left: 16,
-                    right: 16,
-                    backgroundColor: "rgba(255,255,255,0.95)",
+                    bottom: 14,
+                    left: 14,
+                    right: 14,
+                    backgroundColor: "rgba(22,22,22,0.88)",
+                    borderWidth: 1,
+                    borderColor: "rgba(255,255,255,0.14)",
                     borderRadius: 22,
-                    padding: 16,
+                    padding: deskTight ? 12 : 16,
                     gap: 6,
                   }}
                 >
                   <Row style={{ justifyContent: "space-between" }}>
-                    <Row gap={6}>
-                      <T style={{ fontFamily: F.semibold, fontSize: 16 }}>Swedish & Deep Tissue</T>
-                      <BadgeCheck size={16} strokeWidth={ICON.stroke} color={C.ink} />
+                    <Row gap={6} style={{ flex: 1 }}>
+                      <T style={{ fontFamily: F.semibold, fontSize: deskTight ? 14 : 16, color: "#FFFFFF" }}>Swedish & Deep Tissue</T>
+                      <BadgeCheck size={16} strokeWidth={ICON.stroke} color={colors.lime} />
                     </Row>
-                    <View style={{ backgroundColor: C.lime, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 }}>
-                      <T style={{ fontFamily: F.medium, fontSize: 12 }}>From ₦20,000</T>
+                    <View style={{ backgroundColor: colors.lime, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 }}>
+                      <T style={{ fontFamily: F.medium, fontSize: 12, color: colors.onLime }}>From ₦20,000</T>
                     </View>
                   </Row>
-                  <T v="small">Home visit or private studio · Replies in under 5 mins</T>
+                  <T v="small" style={{ color: "#CBCAC8" }}>Home visit or private studio · Replies in under 5 mins</T>
                 </View>
               </View>
             </View>
