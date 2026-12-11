@@ -3,7 +3,7 @@ import { Platform, Pressable, ScrollView, useWindowDimensions, View } from "reac
 import { Redirect, Slot, router, usePathname } from "expo-router";
 import { useConvexAuth, useQuery } from "convex/react";
 import { useAuthActions } from "@convex-dev/auth/react";
-import { LayoutDashboard, ShieldCheck, Users, CreditCard, Flag, RotateCcw, Bell, Settings, Globe, LogOut } from "lucide-react-native";
+import { LayoutDashboard, ShieldCheck, Users, CreditCard, Flag, RotateCcw, Bell, Settings, Globe, LogOut, GraduationCap } from "lucide-react-native";
 import { api } from "@/convex/_generated/api";
 import { T, Loading, Screen } from "@/components/ui";
 import { C, F, ICON } from "@/lib/theme";
@@ -16,6 +16,7 @@ const NAV = [
   { href: "/admin/moderation", label: "Moderation", Icon: Flag },
   { href: "/admin/refunds", label: "Refunds", Icon: RotateCcw },
   { href: "/admin/notifications", label: "Notifications", Icon: Bell },
+  { href: "/admin/school", label: "Massage School", Icon: GraduationCap },
   { href: "/admin/settings", label: "Pricing & settings", Icon: Settings },
   { href: "/home", label: "Explore app", Icon: Globe },
   { href: "/landing", label: "Landing page", Icon: Globe },
@@ -43,7 +44,7 @@ export default function AdminLayout() {
 
   const sidebar = (
     <View style={{ width: isWide ? 260 : "100%", padding: 20, gap: 6 }}>
-      <T style={{ fontFamily: F.medium, fontSize: 24, marginBottom: 16 }}>Relaxxo admin</T>
+      <T style={{ fontFamily: F.medium, fontSize: 24, marginBottom: 16 }}>Relaxxoo admin</T>
       {NAV.map((n) => {
         const active = path === n.href;
         return (

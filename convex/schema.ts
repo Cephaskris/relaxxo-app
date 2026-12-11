@@ -230,4 +230,19 @@ export default defineSchema({
     targetId: v.string(),
     viewerId: v.optional(v.id("users")),
   }).index("by_target", ["targetType", "targetId"]),
+
+  // Relaxxoo Massage School video lessons uploaded from the admin dashboard.
+  lessons: defineTable({
+    title: v.string(),
+    category: v.string(),
+    description: v.string(),
+    level: v.union(v.literal("Beginner"), v.literal("Intermediate"), v.literal("Advanced")),
+    videoStorageId: v.optional(v.id("_storage")),
+    videoUrl: v.optional(v.string()),
+    thumbnailStorageId: v.optional(v.id("_storage")),
+    published: v.boolean(),
+    createdBy: v.id("users"),
+  })
+    .index("by_published", ["published"])
+    .index("by_category", ["category"]),
 });

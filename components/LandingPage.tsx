@@ -21,9 +21,10 @@ import {
 } from "lucide-react-native";
 import { api } from "@/convex/_generated/api";
 import { Btn, Card, Chip, Row, T } from "@/components/ui";
+import { StateDropdown } from "@/components/StateDropdown";
 import { useLoc } from "@/components/LocationProvider";
 import { useTheme } from "@/components/ThemeProvider";
-import { CITIES, CITY_NAMES } from "@/lib/areas";
+import { CITIES } from "@/lib/areas";
 import { C, F, ICON, R } from "@/lib/theme";
 import { naira } from "@/lib/util";
 
@@ -31,12 +32,15 @@ const HERO_PORTRAIT = require("../assets/welcome-hero.jpg");
 const HERO_LANDSCAPE = require("../assets/welcome-landscape.jpg");
 
 const SERVICES = [
-  { name: "Swedish Massage", duration: "60–90 min", from: 20000, tag: "Relaxation & circulation" },
-  { name: "Deep Tissue", duration: "60–90 min", from: 25000, tag: "Muscle tension & knots" },
-  { name: "Sports Recovery", duration: "60 min", from: 25000, tag: "Mobility & post-workout" },
-  { name: "Aromatherapy", duration: "60–90 min", from: 22000, tag: "Essential oils & calm" },
-  { name: "Thai & Stretch", duration: "90 min", from: 30000, tag: "Assisted yoga & pressure" },
-  { name: "Prenatal Care", duration: "60 min", from: 25000, tag: "Gentle maternity relief" },
+  { name: "Swedish Massage", tag: "Gentle full-body relaxation & circulation" },
+  { name: "Deep Tissue Massage", tag: "Targeted pressure for muscle tension & knots" },
+  { name: "Sports Recovery", tag: "Mobility, flexibility & post-workout relief" },
+  { name: "Aromatherapy", tag: "Calming botanical oils & sensory balance" },
+  { name: "Thai & Assisted Stretch", tag: "Rhythmic pressure & assisted yoga stretches" },
+  { name: "Hot Stone Therapy", tag: "Warm basalt stones to melt deep stiffness" },
+  { name: "Reflexology", tag: "Focused foot & hand pressure-point therapy" },
+  { name: "Prenatal Massage", tag: "Gentle, supportive maternity body care" },
+  { name: "Lymphatic Drainage", tag: "Light rhythmic strokes for detox & recovery" },
 ];
 
 const FAQS = [
@@ -274,6 +278,9 @@ export function LandingPage() {
               <Pressable onPress={() => router.push("/home/stays")}>
                 <T style={{ fontFamily: F.medium, fontSize: 14 }}>Available Stays</T>
               </Pressable>
+              <Pressable onPress={() => router.push("/home/school")}>
+                <T style={{ fontFamily: F.medium, fontSize: 14 }}>Massage School</T>
+              </Pressable>
               <Pressable onPress={() => router.push("/auth/sign-in?as=therapist")}>
                 <T style={{ fontFamily: F.medium, fontSize: 14 }}>For Therapists</T>
               </Pressable>
@@ -466,30 +473,23 @@ export function LandingPage() {
       <View style={{ width: "100%", maxWidth: 1200, alignSelf: "center", paddingHorizontal: isWide ? 32 : 20, marginTop: isWide ? 64 : 40, gap: isWide ? 64 : 44 }}>
         {/* ---------- 2. NEIGHBORHOOD EXPLORER ---------- */}
         <View style={{ gap: 18 }}>
-          <View style={{ gap: 4 }}>
-            <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>36 States + Abuja</T>
-            <T v="title">Explore by state & city</T>
-          </View>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 8, paddingVertical: 4 }}
-          >
-            {CITY_NAMES.map((stateName) => (
-              <Chip
-                key={stateName}
-                label={stateName}
-                active={selectedCity === stateName}
-                onPress={() => setSelectedCity(stateName)}
-              />
-            ))}
-          </ScrollView>
+          <Row style={{ justifyContent: "space-between", flexWrap: "wrap", alignItems: "flex-end" }} gap={12}>
+            <View style={{ gap: 4 }}>
+              <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>36 States + Abuja</T>
+              <T v="title">Explore by state & city</T>
+            </View>
+            <StateDropdown
+              compact
+              value={selectedCity}
+              onChange={(s) => s && setSelectedCity(s)}
+            />
+          </Row>
 
           <Row style={{ flexWrap: "wrap" }} gap={10}>
             <Pressable
               onPress={() => jumpToAllAreas(selectedCity)}
               style={{
-                backgroundColor: C.lime,
+                backgroundColor: colors.lime,
                 paddingHorizontal: 18,
                 paddingVertical: 14,
                 borderRadius: R.pill,
@@ -498,9 +498,9 @@ export function LandingPage() {
                 gap: 8,
               }}
             >
-              <MapPin size={16} strokeWidth={ICON.stroke} color={C.ink} />
-              <T style={{ fontFamily: F.medium, fontSize: 15 }}>Whole of {selectedCity}</T>
-              <ArrowUpRight size={15} strokeWidth={ICON.stroke} color={C.ink} />
+              <MapPin size={16} strokeWidth={ICON.stroke} color={colors.onLime} />
+              <T style={{ fontFamily: F.medium, fontSize: 15, color: colors.onLime }}>Whole of {selectedCity}</T>
+              <ArrowUpRight size={15} strokeWidth={ICON.stroke} color={colors.onLime} />
             </Pressable>
             {areas.map((a, idx) => (
               <Pressable
@@ -571,15 +571,24 @@ export function LandingPage() {
           <Row style={{ justifyContent: "space-between", flexWrap: "wrap" }} gap={12}>
             <View style={{ gap: 4 }}>
               <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>Wellness menu</T>
-              <T v="title">Popular massage treatments</T>
+              <T v="title">Types of massage on Relaxxoo</T>
             </View>
-            <Pressable
-              onPress={() => router.push("/therapists")}
-              style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: C.card, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill }}
-            >
-              <T style={{ fontFamily: F.medium, fontSize: 14 }}>See all online therapists</T>
-              <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={C.ink} />
-            </Pressable>
+            <Row gap={10} style={{ flexWrap: "wrap" }}>
+              <Pressable
+                onPress={() => router.push("/home/school")}
+                style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.lime, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill }}
+              >
+                <T style={{ fontFamily: F.medium, fontSize: 14, color: colors.onLime }}>Learn in Massage School</T>
+                <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.onLime} />
+              </Pressable>
+              <Pressable
+                onPress={() => router.push("/therapists")}
+                style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill }}
+              >
+                <T style={{ fontFamily: F.medium, fontSize: 14 }}>See all online therapists</T>
+                <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.ink} />
+              </Pressable>
+            </Row>
           </Row>
 
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14 }}>
@@ -588,22 +597,21 @@ export function LandingPage() {
                 key={svc.name}
                 onPress={() => router.push("/therapists")}
                 style={{
-                  width: isWide ? "32%" : "100%",
+                  width: isWide ? "31.5%" : "100%",
                   flexGrow: 1,
-                  backgroundColor: C.card,
+                  backgroundColor: colors.card,
+                  borderWidth: 1,
+                  borderColor: colors.line,
                   borderRadius: R.card,
                   padding: 22,
-                  gap: 10,
+                  gap: 8,
                 }}
               >
                 <Row style={{ justifyContent: "space-between" }}>
-                  <View style={{ backgroundColor: C.bg, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14 }}>
-                    <T style={{ fontSize: 12, fontFamily: F.medium }}>{svc.duration}</T>
-                  </View>
-                  <T style={{ fontFamily: F.semibold, fontSize: 15 }}>from {naira(svc.from)}</T>
+                  <T v="h2">{svc.name}</T>
+                  <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.muted} />
                 </Row>
-                <T v="h2" style={{ marginTop: 4 }}>{svc.name}</T>
-                <T v="small" style={{ fontSize: 14 }}>{svc.tag}</T>
+                <T v="small" style={{ fontSize: 14, lineHeight: 20 }}>{svc.tag}</T>
               </Pressable>
             ))}
           </View>

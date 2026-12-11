@@ -14,7 +14,7 @@ import { Sheet } from "@/components/Sheet";
 import { Packs } from "@/components/Packs";
 import { C, F, ICON } from "@/lib/theme";
 import { errorMessage, normalizePhone, prettyPhone } from "@/lib/util";
-import { CITY_NAMES } from "@/lib/areas";
+import { StateDropdown } from "@/components/StateDropdown";
 
 const AMENITIES = ["Wi-Fi", "24h power", "Air conditioning", "Parking", "Restaurant", "Pool", "Gym", "Security", "Room service"];
 
@@ -125,20 +125,15 @@ export default function HotelOnboarding() {
         <PhotoGrid photos={cover} onChange={setCover} min={1} max={1} />
         <Field label="Hotel name" value={name} onChangeText={setName} maxLength={60} />
         <Field label="Front-desk phone (guests will call this)" keyboardType="phone-pad" value={phone} onChangeText={setPhone} maxLength={16} />
-        <T v="label">State (36 States + Abuja)</T>
-        <Row style={{ flexWrap: "wrap" }}>
-          {CITY_NAMES.map((c) => (
-            <Chip
-              key={c}
-              label={c}
-              active={(me.city ?? "Lagos") === c}
-              onPress={() => {
-                updateMe({ city: c }).catch((e) => setError(errorMessage(e)));
-                setLoc(null);
-              }}
-            />
-          ))}
-        </Row>
+        <StateDropdown
+          label="State (36 States + Abuja)"
+          value={me.city ?? "Lagos"}
+          onChange={(c) => {
+            if (!c) return;
+            updateMe({ city: c }).catch((e) => setError(errorMessage(e)));
+            setLoc(null);
+          }}
+        />
         <LocationPicker city={me.city ?? "Lagos"} value={loc} onChange={(v) => { setLoc(v); if (v.address) setAddress(v.address); }} />
         <Field label="Full address" value={address} onChangeText={setAddress} maxLength={160} />
         <T v="label">Amenities</T>

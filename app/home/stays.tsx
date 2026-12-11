@@ -8,7 +8,8 @@ import { Screen, T, Row, Chip, Placeholder, Loading } from "@/components/ui";
 import { useLoc } from "@/components/LocationProvider";
 import { C, F, ICON } from "@/lib/theme";
 import { naira } from "@/lib/util";
-import { CITIES, CITY_NAMES } from "@/lib/areas";
+import { CITIES } from "@/lib/areas";
+import { StateDropdown } from "@/components/StateDropdown";
 
 export default function Stays() {
   const loc = useLoc();
@@ -35,21 +36,13 @@ export default function Stays() {
       <T v="label">Stays with free rooms · Nigeria</T>
       <T v="display" style={{ marginTop: 4 }}>{headerTitle}</T>
 
-      <T v="small" style={{ marginTop: 14, color: C.muted }}>State (36 States + Abuja)</T>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, paddingVertical: 6 }}
-      >
-        {CITY_NAMES.map((stateName) => (
-          <Chip
-            key={stateName}
-            label={stateName}
-            active={loc.city === stateName}
-            onPress={() => loc.setCity(stateName)}
-          />
-        ))}
-      </ScrollView>
+      <View style={{ marginTop: 14 }}>
+        <StateDropdown
+          label="State (36 States + Abuja)"
+          value={loc.city}
+          onChange={(s) => s && loc.setCity(s)}
+        />
+      </View>
 
       <T v="small" style={{ marginTop: 10, color: C.muted }}>
         Streamline by city in {loc.city}

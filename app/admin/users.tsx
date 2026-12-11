@@ -6,7 +6,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { T, Row, Chip, Field, Loading, ErrorNote, Card } from "@/components/ui";
 import { TableRow, SmallBtn, ask, Section } from "@/components/admin";
 import { errorMessage, prettyPhone, ago } from "@/lib/util";
-import { CITY_NAMES } from "@/lib/areas";
+import { StateDropdown } from "@/components/StateDropdown";
 
 export default function AdminUsers() {
   const [role, setRole] = useState<string | undefined>();
@@ -28,12 +28,15 @@ export default function AdminUsers() {
           <Chip key={r ?? "all"} label={r ?? "All roles"} active={role === r} onPress={() => setRole(r)} />
         ))}
       </Row>
-      <Row style={{ flexWrap: "wrap", marginTop: 10 }}>
-        <Chip label="All cities" active={city === undefined} onPress={() => setCity(undefined)} />
-        {CITY_NAMES.map((c) => (
-          <Chip key={c} label={c} active={city === c} onPress={() => setCity(city === c ? undefined : c)} />
-        ))}
-      </Row>
+      <View style={{ marginTop: 12 }}>
+        <StateDropdown
+          compact
+          value={city}
+          allowAll
+          allLabel="All states"
+          onChange={(s) => setCity(s)}
+        />
+      </View>
       <View style={{ marginTop: 12, maxWidth: 420 }}>
         <Field label="Search by phone or name" value={search} onChangeText={setSearch} />
       </View>

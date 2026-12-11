@@ -14,7 +14,7 @@ import { Sheet } from "@/components/Sheet";
 import { Packs } from "@/components/Packs";
 import { C, F, ICON } from "@/lib/theme";
 import { errorMessage } from "@/lib/util";
-import { CITY_NAMES } from "@/lib/areas";
+import { StateDropdown } from "@/components/StateDropdown";
 
 type Gender = "female" | "male";
 type Serves = "women" | "men" | "both";
@@ -170,20 +170,15 @@ export default function TherapistOnboarding() {
             </Row>
           </>
         ) : null}
-        <T v="label">State (36 States + Abuja)</T>
-        <Row style={{ flexWrap: "wrap" }}>
-          {CITY_NAMES.map((c) => (
-            <Chip
-              key={c}
-              label={c}
-              active={(me.city ?? "Lagos") === c}
-              onPress={() => {
-                updateMe({ city: c }).catch((e) => setError(errorMessage(e)));
-                setLoc(null);
-              }}
-            />
-          ))}
-        </Row>
+        <StateDropdown
+          label="State (36 States + Abuja)"
+          value={me.city ?? "Lagos"}
+          onChange={(c) => {
+            if (!c) return;
+            updateMe({ city: c }).catch((e) => setError(errorMessage(e)));
+            setLoc(null);
+          }}
+        />
         <LocationPicker city={me.city ?? "Lagos"} value={loc} onChange={setLoc} />
         <T v="small">Clients only see your area and a rounded distance — never your exact location.</T>
         <Btn label={saved ? "Saved" : "Save profile"} tone="dark" loading={busy === "save"} onPress={onSave} />

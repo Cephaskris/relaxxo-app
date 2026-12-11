@@ -7,7 +7,7 @@ import { api } from "@/convex/_generated/api";
 import { Screen, T, Field, Btn, Chip, Row, ErrorNote, Loading } from "@/components/ui";
 import { C, F, ICON } from "@/lib/theme";
 import { errorMessage } from "@/lib/util";
-import { CITY_NAMES } from "@/lib/areas";
+import { StateDropdown } from "@/components/StateDropdown";
 
 type Role = "client" | "therapist" | "hotel";
 const OPTIONS: { role: Role; title: string; sub: string; Icon: typeof User }[] = [
@@ -90,14 +90,11 @@ export default function ChooseRole() {
             </Row>
           </View>
         ) : null}
-        <View style={{ gap: 6 }}>
-          <T v="label">State (36 States + Abuja)</T>
-          <Row style={{ flexWrap: "wrap" }}>
-            {CITY_NAMES.map((c) => (
-              <Chip key={c} label={c} active={c === city} onPress={() => setCity(c)} />
-            ))}
-          </Row>
-        </View>
+        <StateDropdown
+          label="State (36 States + Abuja)"
+          value={city}
+          onChange={(s) => s && setCity(s)}
+        />
         <ErrorNote text={error} />
         <Btn label="Continue" arrow loading={busy} onPress={submit} />
       </View>

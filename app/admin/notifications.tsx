@@ -4,7 +4,7 @@ import { api } from "@/convex/_generated/api";
 import { T, Row, Chip, Field, Btn, Card, ErrorNote } from "@/components/ui";
 import { Section } from "@/components/admin";
 import { errorMessage } from "@/lib/util";
-import { CITY_NAMES } from "@/lib/areas";
+import { StateDropdown } from "@/components/StateDropdown";
 
 export default function AdminNotifications() {
   const broadcast = useMutation(api.admin.broadcast);
@@ -55,13 +55,13 @@ export default function AdminNotifications() {
             ))}
           </Row>
 
-          <T v="label">City</T>
-          <Row style={{ flexWrap: "wrap" }}>
-            <Chip label="All cities" active={city === undefined} onPress={() => setCity(undefined)} />
-            {CITY_NAMES.map((c) => (
-              <Chip key={c} label={c} active={city === c} onPress={() => setCity(city === c ? undefined : c)} />
-            ))}
-          </Row>
+          <StateDropdown
+            label="State"
+            value={city}
+            allowAll
+            allLabel="All states"
+            onChange={(s) => setCity(s)}
+          />
 
           <Field label="Title" placeholder="e.g. Weekend bonus credits" value={title} onChangeText={setTitle} maxLength={80} />
           <Field

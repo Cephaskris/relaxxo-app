@@ -8,7 +8,7 @@ import { Screen, T, Btn, Card, Row, Chip, Field, ErrorNote } from "@/components/
 import { useTheme } from "@/components/ThemeProvider";
 import { C } from "@/lib/theme";
 import { prettyPhone, errorMessage } from "@/lib/util";
-import { CITY_NAMES } from "@/lib/areas";
+import { StateDropdown } from "@/components/StateDropdown";
 
 const SUPPORT = process.env.EXPO_PUBLIC_SUPPORT_WHATSAPP;
 
@@ -59,14 +59,14 @@ export function AccountScreen({ extra }: { extra?: React.ReactNode }) {
 
       <Card style={{ marginTop: 20, gap: 14 }}>
         <Field label="Name" value={name ?? me.name} onChangeText={setName} maxLength={60} />
-        <View style={{ gap: 6 }}>
-          <T v="label">State (36 States + Abuja)</T>
-          <Row style={{ flexWrap: "wrap" }}>
-            {CITY_NAMES.map((c) => (
-              <Chip key={c} label={c} active={me.city === c} onPress={() => updateMe({ city: c }).catch((e) => setError(errorMessage(e)))} />
-            ))}
-          </Row>
-        </View>
+        <StateDropdown
+          label="State (36 States + Abuja)"
+          value={me.city ?? "Lagos"}
+          onChange={(c) => {
+            if (!c) return;
+            updateMe({ city: c }).catch((e) => setError(errorMessage(e)));
+          }}
+        />
         {me.role === "client" ? (
           <View style={{ gap: 6 }}>
             <T v="label">Gender (optional)</T>

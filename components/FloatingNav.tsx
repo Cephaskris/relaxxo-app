@@ -12,6 +12,10 @@ export function makeFloatingNav(items: NavItem[]) {
   return function FloatingNav({ state, navigation }: BottomTabBarProps) {
     const insets = useSafeAreaInsets();
     const { colors } = useTheme();
+    const compact = items.length >= 6;
+    const btnSize = compact ? 50 : 64;
+    const barHeight = compact ? 66 : 80;
+    const iconSize = compact ? 22 : 26;
     return (
       <View
         pointerEvents="box-none"
@@ -19,15 +23,15 @@ export function makeFloatingNav(items: NavItem[]) {
       >
         <View
           style={{
-            height: 80,
-            borderRadius: 40,
+            height: barHeight,
+            borderRadius: barHeight / 2,
             backgroundColor: colors.nav,
             borderWidth: 1,
             borderColor: colors.line,
             flexDirection: "row",
             alignItems: "center",
-            paddingHorizontal: 8,
-            gap: 10,
+            paddingHorizontal: compact ? 8 : 8,
+            gap: compact ? 6 : 10,
             shadowColor: "#000000",
             shadowOpacity: 0.22,
             shadowRadius: 22,
@@ -52,20 +56,20 @@ export function makeFloatingNav(items: NavItem[]) {
                 accessibilityLabel={item.label}
                 accessibilityState={{ selected: focused }}
                 style={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: 32,
+                  width: btnSize,
+                  height: btnSize,
+                  borderRadius: btnSize / 2,
                   backgroundColor: focused ? colors.lime : isAvatar ? colors.brand : colors.card,
                   alignItems: "center",
                   justifyContent: "center",
-                  borderWidth: isAvatar ? 3 : 0,
+                  borderWidth: isAvatar ? 2.5 : 0,
                   borderColor: focused ? colors.onLime : "#FFFFFF",
                 }}
               >
                 {isAvatar ? (
-                  <Text style={{ fontFamily: F.medium, fontSize: 17, color: focused ? colors.onLime : colors.onBrand }}>{item.initials}</Text>
+                  <Text style={{ fontFamily: F.medium, fontSize: compact ? 14 : 17, color: focused ? colors.onLime : colors.onBrand }}>{item.initials}</Text>
                 ) : item.Icon ? (
-                  <item.Icon size={26} strokeWidth={ICON.stroke} color={focused ? colors.onLime : colors.ink} />
+                  <item.Icon size={iconSize} strokeWidth={ICON.stroke} color={focused ? colors.onLime : colors.ink} />
                 ) : null}
               </Pressable>
             );
