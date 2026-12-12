@@ -89,11 +89,27 @@ export default function ClientHome() {
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }} edges={["top"]}>
       <View style={{ flex: 1, width: "100%", maxWidth: 560, alignSelf: "center" }}>
         <Row style={{ justifyContent: "space-between", paddingHorizontal: 24, paddingTop: 12 }}>
-          <Row gap={10}>
-            <Image
-              source={require("../../assets/relaxxoo-logo.png")}
-              style={{ width: 42, height: 42, borderRadius: 12 }}
-            />
+          <Image
+            source={require("../../assets/relaxxoo-logo.png")}
+            style={{ width: 42, height: 42, borderRadius: 12 }}
+          />
+          <Row gap={8}>
+            {!isAuthenticated ? (
+              <Pressable
+                onPress={() => router.push("/auth/sign-in")}
+                accessibilityRole="button"
+                style={{
+                  height: 48,
+                  paddingHorizontal: 16,
+                  borderRadius: 24,
+                  backgroundColor: colors.brand,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <T style={{ color: colors.onBrand, fontSize: 14 }}>Log in</T>
+              </Pressable>
+            ) : null}
             <Pressable
               onPress={() => {
                 setStateFilter("");
@@ -105,36 +121,18 @@ export default function ClientHome() {
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 6,
-                height: 52,
+                height: 48,
                 paddingHorizontal: 16,
-                borderRadius: 26,
+                borderRadius: 24,
                 backgroundColor: colors.card,
                 borderWidth: 1,
                 borderColor: colors.line,
               }}
             >
-              <MapPin size={20} strokeWidth={ICON.stroke} color={colors.accent} />
-              <T style={{ fontFamily: F.medium, fontSize: 16 }}>{loc.city}</T>
-              <ChevronDown size={18} strokeWidth={ICON.stroke} color={colors.ink} />
+              <MapPin size={19} strokeWidth={ICON.stroke} color={colors.accent} />
+              <T style={{ fontFamily: F.medium, fontSize: 15 }}>{loc.city}</T>
+              <ChevronDown size={17} strokeWidth={ICON.stroke} color={colors.ink} />
             </Pressable>
-          </Row>
-          <Row gap={8}>
-            {!isAuthenticated ? (
-              <Pressable
-                onPress={() => router.push("/auth/sign-in")}
-                accessibilityRole="button"
-                style={{
-                  height: 52,
-                  paddingHorizontal: 18,
-                  borderRadius: 26,
-                  backgroundColor: colors.brand,
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <T style={{ color: colors.onBrand, fontSize: 14 }}>Log in</T>
-              </Pressable>
-            ) : null}
           </Row>
         </Row>
 
