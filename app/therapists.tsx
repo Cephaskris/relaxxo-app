@@ -192,7 +192,27 @@ export default function TherapistsInArea() {
                       <T style={{ fontFamily: F.medium }}>from {naira(t.fromPrice)}</T>
                     </View>
                   </Row>
-                  <T v="label" numberOfLines={2}>{t.serviceNames.join(" · ")}</T>
+                  <Row style={{ justifyContent: "space-between", alignItems: "center", marginTop: 4 }} gap={10}>
+                    <T v="label" style={{ flex: 1 }} numberOfLines={2}>{t.serviceNames.join(" · ")}</T>
+                    <Pressable
+                      onPress={() => router.push(`/therapist/${t._id}`)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`View ${t.displayName}`}
+                      style={{
+                        height: 38,
+                        paddingHorizontal: 18,
+                        borderRadius: 19,
+                        backgroundColor: C.lime,
+                        flexDirection: "row",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 4,
+                      }}
+                    >
+                      <T style={{ fontFamily: F.medium, fontSize: 14, color: C.onLime }}>View</T>
+                      <ChevronRight size={16} strokeWidth={ICON.stroke} color={C.onLime} />
+                    </Pressable>
+                  </Row>
                 </View>
               </Pressable>
             </View>
@@ -209,7 +229,7 @@ export default function TherapistsInArea() {
 
         {t ? (
           <View style={{ marginHorizontal: 16, marginBottom: 12, height: 80, borderRadius: 40, backgroundColor: C.nav, borderWidth: 1, borderColor: C.line, flexDirection: "row", alignItems: "center", paddingHorizontal: 8, gap: 8 }}>
-            <Btn label="View & connect" style={{ flex: 1, height: 64 }} onPress={() => router.push(`/therapist/${t._id}`)} />
+            <Btn label="View therapist" arrow style={{ flex: 1, height: 64 }} onPress={() => router.push(`/therapist/${t._id}`)} />
             <CircleBtn
               size={64}
               label={`Directions to ${t.displayName}'s area`}
