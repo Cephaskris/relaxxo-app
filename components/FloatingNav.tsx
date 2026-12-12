@@ -5,7 +5,7 @@ import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { useTheme } from "@/components/ThemeProvider";
 import { F, ICON } from "@/lib/theme";
 
-export type NavItem = { name: string; label: string; Icon?: React.ComponentType<{ size?: number; strokeWidth?: number; color?: string }>; initials?: string };
+export type NavItem = { name: string; label: string; Icon?: React.ComponentType<{ size?: number; strokeWidth?: number; color?: string }>; initials?: string; badge?: number };
 
 // Floating rounded bar of circles (reference 2): active = lime, others = white, last = avatar.
 export function makeFloatingNav(items: NavItem[]) {
@@ -53,7 +53,7 @@ export function makeFloatingNav(items: NavItem[]) {
                 key={item.name}
                 onPress={onPress}
                 accessibilityRole="tab"
-                accessibilityLabel={item.label}
+                accessibilityLabel={item.badge && item.badge > 0 ? `${item.label}, ${item.badge} unread` : item.label}
                 accessibilityState={{ selected: focused }}
                 style={{
                   width: btnSize,
@@ -64,12 +64,43 @@ export function makeFloatingNav(items: NavItem[]) {
                   justifyContent: "center",
                   borderWidth: isAvatar ? 2.5 : 0,
                   borderColor: focused ? colors.onLime : "#FFFFFF",
+                  position: "relative",
                 }}
               >
                 {isAvatar ? (
                   <Text style={{ fontFamily: F.medium, fontSize: compact ? 14 : 17, color: focused ? colors.onLime : colors.onBrand }}>{item.initials}</Text>
                 ) : item.Icon ? (
                   <item.Icon size={iconSize} strokeWidth={ICON.stroke} color={focused ? colors.onLime : colors.ink} />
+                ) : null}
+                {item.badge && item.badge > 0 ? (
+                  <View
+                    pointerEvents="none"
+                    style={{
+                      position: "absolute",
+                      top: -2,
+                      right: -2,
+                      minWidth: 20,
+                      height: 20,
+                      paddingHorizontal: 5,
+                      borderRadius: 10,
+                      backgroundColor: focused ? "#FFFFFF" : colors.lime,
+                      borderWidth: 2,
+                      borderColor: colors.nav,
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Text
+                      style={{
+                        fontFamily: F.semibold,
+                        fontSize: 11,
+                        lineHeight: 13,
+                        color: focused ? colors.lime : colors.onLime,
+                      }}
+                    >
+                      {item.badge > 99 ? "99+" : item.badge}
+                    </Text>
+                  </View>
                 ) : null}
               </Pressable>
             );

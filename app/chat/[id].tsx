@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FlatList, KeyboardAvoidingView, Platform, TextInput, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
 import { useMutation, useQuery } from "convex/react";
@@ -18,6 +18,7 @@ export default function Chat() {
   const thread = useQuery(api.unlocks.thread, { unlockId });
   const messages = useQuery(api.messages.list, { unlockId });
   const send = useMutation(api.messages.send);
+  const markRead = useMutation(api.messages.markRead);
   const markContacted = useMutation(api.unlocks.markContacted);
   const review = useMutation(api.feedback.review);
   const [text, setText] = useState("");
@@ -28,6 +29,12 @@ export default function Chat() {
   const [reviewText, setReviewText] = useState("");
   const [reviewDone, setReviewDone] = useState(false);
   const listRef = useRef<FlatList>(null);
+
+  useEffect(() => {
+    if (thread && messages) {
+      markRead({ unlockId }).catch(() => {});
+    }
+  }, [unlockId, thread?._id, messages?.length]);
 
   if (thread === undefined || messages === undefined) return <Loading />;
   if (thread === null)

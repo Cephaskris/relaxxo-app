@@ -172,6 +172,8 @@ export default defineSchema({
     firstReplyAt: v.optional(v.number()),
     lastMessageAt: v.number(),
     chatStartedAt: v.optional(v.number()),
+    clientReadAt: v.optional(v.number()),
+    therapistReadAt: v.optional(v.number()),
   })
     .index("by_client", ["clientId"])
     .index("by_therapistUser", ["therapistUserId"])
