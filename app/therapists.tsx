@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Image, Linking, PanResponder, Pressable, ScrollView, View } from "react-native";
+import { Image, Linking, PanResponder, Pressable, ScrollView, useWindowDimensions, View } from "react-native";
 import { router } from "expo-router";
 import { useQuery } from "convex/react";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -16,6 +16,10 @@ type Gender = "female" | "male" | undefined;
 type Work = "home" | "studio" | undefined;
 
 export default function TherapistsInArea() {
+  const { height: winH } = useWindowDimensions();
+  const isShort = winH < 780;
+  const isCompact = winH < 680;
+  const [deckH, setDeckH] = useState(320);
   const loc = useLoc();
   const settings = useQuery(api.settings.publicSettings);
   const [showFilters, setShowFilters] = useState(false);
@@ -68,25 +72,26 @@ export default function TherapistsInArea() {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={["top", "bottom"]}>
       <View style={{ flex: 1, width: "100%", maxWidth: 560, alignSelf: "center" }}>
-        <Row style={{ justifyContent: "space-between", paddingHorizontal: 24, paddingTop: 12 }}>
+        <Row style={{ justifyContent: "space-between", paddingHorizontal: 20, paddingTop: isShort ? 6 : 12 }}>
           <BackBtn />
-          <T v="label" style={{ fontSize: 15 }}>Online now · {loc.city} State</T>
+          <T v="label" style={{ fontSize: 14 }}>Online now · {loc.city} State</T>
           <CircleBtn
+            size={isShort ? 44 : 52}
             label="Filters"
             tone={showFilters ? "lime" : "light"}
             onPress={() => setShowFilters((s) => !s)}
-            icon={<SlidersHorizontal size={ICON.size} strokeWidth={ICON.stroke} color={C.ink} />}
+            icon={<SlidersHorizontal size={isShort ? 20 : ICON.size} strokeWidth={ICON.stroke} color={C.ink} />}
           />
         </Row>
 
         <T
           style={{
             fontFamily: F.regular,
-            fontSize: 48,
-            lineHeight: 54,
-            letterSpacing: -1.5,
+            fontSize: isCompact ? 30 : isShort ? 36 : 44,
+            lineHeight: isCompact ? 34 : isShort ? 40 : 48,
+            letterSpacing: -1.2,
             textAlign: "center",
-            marginTop: 10,
+            marginTop: isShort ? 2 : 8,
             paddingHorizontal: 16,
           }}
           numberOfLines={1}
@@ -94,12 +99,12 @@ export default function TherapistsInArea() {
         >
           {headerTitle}
         </T>
-        <T v="label" style={{ textAlign: "center", marginTop: 2 }}>
+        <T v="small" style={{ textAlign: "center", marginTop: 2 }}>
           {res === undefined ? "Loading…" : res.open ? `${list.length} verified therapists available` : "Coming soon"}
         </T>
 
         {/* Location dropdown for this State */}
-        <View style={{ marginTop: 12, paddingHorizontal: 24 }}>
+        <View style={{ marginTop: isShort ? 8 : 12, paddingHorizontal: 20 }}>
           <AreaDropdown
             city={loc.city}
             selectedAreas={loc.selectedAreas}
@@ -109,7 +114,6 @@ export default function TherapistsInArea() {
               setI(0);
             }}
             label={`Select a location in ${loc.city}`}
-            hint={`Pick one or more areas in ${loc.city}, then tap Done`}
           />
         </View>
 
@@ -128,7 +132,13 @@ export default function TherapistsInArea() {
           </ScrollView>
         ) : null}
 
-        <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: 20 }}>
+        <View
+          style={{ flex: 1, minHeight: 0, justifyContent: "center", paddingHorizontal: 20, paddingTop: 22, paddingBottom: 8, overflow: "hidden" }}
+          onLayout={(e) => {
+            const h = Math.floor(e.nativeEvent.layout.height);
+            if (h > 0) setDeckH(h);
+          }}
+        >
           {res === undefined ? (
             <Loading />
           ) : !res.open ? (
@@ -147,15 +157,15 @@ export default function TherapistsInArea() {
             </View>
           ) : (
             <View {...swipe.panHandlers}>
-              <View style={{ position: "absolute", left: 44, right: 36, top: -36, height: 80, borderRadius: 26, backgroundColor: C.line, transform: [{ rotate: "3deg" }] }} />
-              <View style={{ position: "absolute", left: 24, right: 20, top: -18, height: 80, borderRadius: 26, backgroundColor: C.soft, transform: [{ rotate: "-1.5deg" }] }} />
+              <View style={{ position: "absolute", left: 36, right: 32, top: -16, height: 60, borderRadius: 24, backgroundColor: C.line, transform: [{ rotate: "2deg" }] }} />
+              <View style={{ position: "absolute", left: 20, right: 18, top: -8, height: 60, borderRadius: 24, backgroundColor: C.soft, transform: [{ rotate: "-1deg" }] }} />
               <Pressable
                 onPress={() => router.push(`/therapist/${t._id}`)}
                 accessibilityRole="button"
                 accessibilityLabel={`Open ${t.displayName}`}
                 style={{
                   backgroundColor: C.card,
-                  borderRadius: 28,
+                  borderRadius: 26,
                   padding: 4,
                   borderWidth: 1,
                   borderColor: C.line,
@@ -166,7 +176,7 @@ export default function TherapistsInArea() {
                   elevation: 4,
                 }}
               >
-                <View style={{ height: 260, borderRadius: 24, overflow: "hidden" }}>
+                <View style={{ height: Math.max(135, Math.min(245, deckH - 158)), borderRadius: 22, overflow: "hidden" }}>
                   {t.photo ? (
                     <Image source={{ uri: t.photo }} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
                   ) : (
@@ -220,18 +230,18 @@ export default function TherapistsInArea() {
         </View>
 
         {t ? (
-          <Row style={{ justifyContent: "space-between", paddingHorizontal: 24, marginBottom: 12 }}>
-            <CircleBtn label="Previous therapist" onPress={prev} icon={<ChevronLeft size={ICON.size} strokeWidth={ICON.stroke} color={C.ink} />} />
-            <T v="label">Swipe · {Math.min(i, list.length - 1) + 1} of {list.length}</T>
-            <CircleBtn label="Next therapist" onPress={next} icon={<ChevronRight size={ICON.size} strokeWidth={ICON.stroke} color={C.ink} />} />
+          <Row style={{ justifyContent: "space-between", paddingHorizontal: 20, marginBottom: isShort ? 6 : 10 }}>
+            <CircleBtn size={isShort ? 44 : 52} label="Previous therapist" onPress={prev} icon={<ChevronLeft size={isShort ? 20 : ICON.size} strokeWidth={ICON.stroke} color={C.ink} />} />
+            <T v="small">Swipe · {Math.min(i, list.length - 1) + 1} of {list.length}</T>
+            <CircleBtn size={isShort ? 44 : 52} label="Next therapist" onPress={next} icon={<ChevronRight size={isShort ? 20 : ICON.size} strokeWidth={ICON.stroke} color={C.ink} />} />
           </Row>
         ) : null}
 
         {t ? (
-          <View style={{ marginHorizontal: 16, marginBottom: 12, height: 80, borderRadius: 40, backgroundColor: C.nav, borderWidth: 1, borderColor: C.line, flexDirection: "row", alignItems: "center", paddingHorizontal: 8, gap: 8 }}>
-            <Btn label="View therapist" arrow style={{ flex: 1, height: 64 }} onPress={() => router.push(`/therapist/${t._id}`)} />
+          <View style={{ marginHorizontal: 16, marginBottom: isShort ? 8 : 12, height: isShort ? 68 : 76, borderRadius: 38, backgroundColor: C.nav, borderWidth: 1, borderColor: C.line, flexDirection: "row", alignItems: "center", paddingHorizontal: 8, gap: 8 }}>
+            <Btn label="View therapist" arrow style={{ flex: 1, height: isShort ? 54 : 60 }} onPress={() => router.push(`/therapist/${t._id}`)} />
             <CircleBtn
-              size={64}
+              size={isShort ? 54 : 60}
               label={`Directions to ${t.displayName}'s area`}
               onPress={() =>
                 Linking.openURL(
