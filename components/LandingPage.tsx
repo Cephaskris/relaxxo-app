@@ -476,15 +476,52 @@ export function LandingPage() {
         </View>
       )}
 
-      {/* ---------- MAIN CONTAINER FOR BELOW-THE-FOLD SECTIONS ---------- */}
-      <View style={{ width: "100%", maxWidth: 1200, alignSelf: "center", paddingHorizontal: isWide ? 32 : 20, marginTop: isWide ? 64 : 40, gap: isWide ? 64 : 44 }}>
-        {/* ---------- 2. NEIGHBORHOOD EXPLORER ---------- */}
-        <View style={{ gap: 18 }}>
-          <View style={{ gap: 4 }}>
-            <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>36 States + Abuja</T>
-            <T v="title">Explore by state & location</T>
+      {/* ---------- MAIN CONTAINER FOR BELOW-THE-FOLD SECTIONS (Apple-Style Minimalist Editorial) ---------- */}
+      <View
+        style={{
+          width: "100%",
+          maxWidth: 1080,
+          alignSelf: "center",
+          paddingHorizontal: isWide ? 32 : 20,
+          marginTop: isWide ? 96 : 64,
+          gap: isWide ? 96 : 64,
+        }}
+      >
+        {/* ---------- 2. EXPLORE BY LOCATION ---------- */}
+        <View style={{ gap: 28, alignItems: "center" }}>
+          <View style={{ gap: 8, alignItems: "center", maxWidth: 560 }}>
+            <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.8, textTransform: "uppercase", color: colors.lime }}>
+              36 States + Abuja
+            </T>
+            <T
+              style={{
+                fontFamily: F.semibold,
+                fontSize: isWide ? 42 : 30,
+                lineHeight: isWide ? 46 : 34,
+                letterSpacing: -1.2,
+                textAlign: "center",
+              }}
+            >
+              Find someone nearby.
+            </T>
+            <T v="body" style={{ color: colors.muted, textAlign: "center", fontSize: 16 }}>
+              Pick your state and neighborhood to see who is online right now.
+            </T>
           </View>
-          <View style={{ flexDirection: isWide ? "row" : "column", gap: 14, maxWidth: 720 }}>
+
+          <View
+            style={{
+              width: "100%",
+              maxWidth: 720,
+              backgroundColor: colors.card,
+              borderWidth: 1,
+              borderColor: colors.line,
+              borderRadius: 28,
+              padding: isWide ? 24 : 18,
+              flexDirection: isWide ? "row" : "column",
+              gap: 14,
+            }}
+          >
             <View style={{ flex: 1 }}>
               <StateDropdown
                 label="Select a state"
@@ -499,7 +536,6 @@ export function LandingPage() {
                 isWholeCity={false}
                 multi={false}
                 label={`Select a location in ${selectedCity}`}
-                hint={`Choose any area in ${selectedCity} to view available therapists`}
                 onSelectWholeCity={() => jumpToAllAreas(selectedCity)}
                 onToggleArea={(_, idx) => jumpToArea(selectedCity, idx)}
               />
@@ -507,11 +543,23 @@ export function LandingPage() {
           </View>
         </View>
 
-        {/* ---------- 3. HOW RELAXXO WORKS (3 STEPS) ---------- */}
-        <View style={{ gap: 20 }}>
-          <View style={{ gap: 4 }}>
-            <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>Simple & direct</T>
-            <T v="title">How Relaxxo works</T>
+        {/* ---------- 3. HOW IT WORKS (3 STEPS) ---------- */}
+        <View style={{ gap: 32 }}>
+          <View style={{ gap: 8, alignItems: "center" }}>
+            <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.8, textTransform: "uppercase", color: colors.lime }}>
+              How it works
+            </T>
+            <T
+              style={{
+                fontFamily: F.semibold,
+                fontSize: isWide ? 42 : 30,
+                lineHeight: isWide ? 46 : 34,
+                letterSpacing: -1.2,
+                textAlign: "center",
+              }}
+            >
+              Three steps to calm.
+            </T>
           </View>
 
           <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
@@ -519,60 +567,81 @@ export function LandingPage() {
               {
                 step: "01",
                 icon: LocateFixed,
-                title: "Spin the wheel or tap Near Me",
-                body: "Select your neighborhood in Lagos or Abuja—or use GPS—to see therapists who are online right now and hotels with free rooms.",
+                title: "Choose your area",
+                body: "Select your state, pick a neighborhood, or tap Near Me to see verified therapists online now.",
               },
               {
                 step: "02",
                 icon: MessageCircle,
-                title: "Unlock direct chat & phone",
-                body: "Review real photos, service menus, and ratings. Spend Connection Credits (CC) to unlock a direct chat and phone connection.",
+                title: "Unlock direct access",
+                body: "View real profiles and menus, then use Connection Credits to open direct chat and phone.",
               },
               {
                 step: "03",
                 icon: Sparkles,
-                title: "Book home, studio, or stay",
-                body: "Coordinate directly with your therapist for a home visit or studio session, or pick a verified hotel stay with available rooms nearby.",
+                title: "Meet on your terms",
+                body: "Book a home visit, visit a private studio, or pair your session with a vetted stay nearby.",
               },
             ].map((item) => (
-              <Card key={item.step} style={{ flex: 1, gap: 14, padding: 24 }}>
+              <View
+                key={item.step}
+                style={{
+                  flex: 1,
+                  backgroundColor: colors.card,
+                  borderWidth: 1,
+                  borderColor: colors.line,
+                  borderRadius: 28,
+                  padding: 28,
+                  gap: 14,
+                }}
+              >
                 <Row style={{ justifyContent: "space-between" }}>
-                  <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: C.lime, alignItems: "center", justifyContent: "center" }}>
-                    <item.icon size={22} strokeWidth={ICON.stroke} color={C.ink} />
+                  <View
+                    style={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: 22,
+                      backgroundColor: "rgba(218, 13, 18, 0.14)",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <item.icon size={20} strokeWidth={ICON.stroke} color={colors.lime} />
                   </View>
-                  <T style={{ fontFamily: F.medium, fontSize: 14, color: C.muted }}>STEP {item.step}</T>
+                  <T style={{ fontFamily: F.semibold, fontSize: 13, letterSpacing: 1, color: colors.muted }}>
+                    {item.step}
+                  </T>
                 </Row>
-                <T v="h2" style={{ marginTop: 4 }}>{item.title}</T>
-                <T v="label" style={{ fontSize: 15, lineHeight: 22 }}>{item.body}</T>
-              </Card>
+                <T style={{ fontFamily: F.semibold, fontSize: 20, letterSpacing: -0.4, marginTop: 4 }}>
+                  {item.title}
+                </T>
+                <T style={{ fontSize: 15, lineHeight: 23, color: colors.muted }}>{item.body}</T>
+              </View>
             ))}
           </View>
         </View>
 
-        {/* ---------- 4. POPULAR TREATMENTS & SERVICES ---------- */}
-        <View style={{ gap: 20 }}>
-          <Row style={{ justifyContent: "space-between", flexWrap: "wrap" }} gap={12}>
-            <View style={{ gap: 4 }}>
-              <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>Wellness menu</T>
-              <T v="title">Types of massage on Relaxxoo</T>
-            </View>
-            <Row gap={10} style={{ flexWrap: "wrap" }}>
-              <Pressable
-                onPress={() => router.push(schoolDestination() as never)}
-                style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.lime, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill }}
-              >
-                <T style={{ fontFamily: F.medium, fontSize: 14, color: colors.onLime }}>Massage School</T>
-                <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.onLime} />
-              </Pressable>
-              <Pressable
-                onPress={() => router.push("/therapists")}
-                style={{ flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 18, paddingVertical: 12, borderRadius: R.pill }}
-              >
-                <T style={{ fontFamily: F.medium, fontSize: 14 }}>See all online therapists</T>
-                <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.ink} />
-              </Pressable>
-            </Row>
-          </Row>
+        {/* ---------- 4. WELLNESS MENU (TYPES OF MASSAGE) ---------- */}
+        <View style={{ gap: 32 }}>
+          <View style={{ gap: 8, alignItems: "center" }}>
+            <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.8, textTransform: "uppercase", color: colors.lime }}>
+              Wellness menu
+            </T>
+            <T
+              style={{
+                fontFamily: F.semibold,
+                fontSize: isWide ? 42 : 30,
+                lineHeight: isWide ? 46 : 34,
+                letterSpacing: -1.2,
+                textAlign: "center",
+              }}
+            >
+              Every style of relief.
+            </T>
+            <T v="body" style={{ color: colors.muted, textAlign: "center", fontSize: 16 }}>
+              Explore the massage disciplines offered by verified professionals on Relaxxoo.
+            </T>
+          </View>
 
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 14 }}>
             {SERVICES.map((svc) => (
@@ -580,178 +649,337 @@ export function LandingPage() {
                 key={svc.name}
                 onPress={() => router.push("/therapists")}
                 style={{
-                  width: isWide ? "31.5%" : "100%",
+                  width: isWide ? "31.8%" : "100%",
                   flexGrow: 1,
                   backgroundColor: colors.card,
                   borderWidth: 1,
                   borderColor: colors.line,
-                  borderRadius: R.card,
+                  borderRadius: 24,
                   padding: 22,
-                  gap: 8,
+                  gap: 6,
                 }}
               >
                 <Row style={{ justifyContent: "space-between" }}>
-                  <T v="h2">{svc.name}</T>
+                  <T style={{ fontFamily: F.semibold, fontSize: 18, letterSpacing: -0.3 }}>{svc.name}</T>
                   <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.muted} />
                 </Row>
-                <T v="small" style={{ fontSize: 14, lineHeight: 20 }}>{svc.tag}</T>
+                <T style={{ fontSize: 14, lineHeight: 20, color: colors.muted }}>{svc.tag}</T>
               </Pressable>
             ))}
           </View>
+
+          <Row style={{ justifyContent: "center", flexWrap: "wrap" }} gap={12}>
+            <Pressable
+              onPress={() => router.push("/therapists")}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                backgroundColor: colors.card,
+                borderWidth: 1,
+                borderColor: colors.line,
+                paddingHorizontal: 22,
+                paddingVertical: 14,
+                borderRadius: R.pill,
+              }}
+            >
+              <T style={{ fontFamily: F.medium, fontSize: 14 }}>Browse online therapists</T>
+              <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.ink} />
+            </Pressable>
+            <Pressable
+              onPress={() => router.push(schoolDestination() as never)}
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                backgroundColor: colors.lime,
+                paddingHorizontal: 22,
+                paddingVertical: 14,
+                borderRadius: R.pill,
+              }}
+            >
+              <T style={{ fontFamily: F.medium, fontSize: 14, color: colors.onLime }}>Relaxxoo Massage School</T>
+              <ArrowUpRight size={16} strokeWidth={ICON.stroke} color={colors.onLime} />
+            </Pressable>
+          </Row>
         </View>
 
-        {/* ---------- 5. SAFETY, TRUST & BOUTIQUE STAYS SHOWCASE ---------- */}
-        <Card dark style={{ padding: isWide ? 36 : 24, gap: 28 }}>
-          <View style={{ flexDirection: isWide ? "row" : "column", gap: 28, alignItems: "center" }}>
-            <View style={{ flex: 1.2, gap: 16 }}>
-              <View style={{ alignSelf: "flex-start", backgroundColor: C.lime, paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20 }}>
-                <T style={{ fontFamily: F.medium, fontSize: 12, color: C.ink }}>Safety & Privacy First</T>
-              </View>
-              <T v="title" style={{ color: "#FFFFFF" }}>
-                Every profile is human-verified before going live.
-              </T>
-              <T style={{ color: "rgba(255,255,255,0.75)", fontSize: 15, lineHeight: 23 }}>
-                We built Relaxxo for peace of mind. No unverified listings, no fake photos, and no hidden booking fees.
-              </T>
+        {/* ---------- 5. TRUST, PRIVACY & VERIFIED STAYS ---------- */}
+        <View
+          style={{
+            backgroundColor: colors.card,
+            borderWidth: 1,
+            borderColor: colors.line,
+            borderRadius: 32,
+            padding: isWide ? 44 : 24,
+            flexDirection: isWide ? "row" : "column",
+            gap: isWide ? 44 : 28,
+            alignItems: "center",
+          }}
+        >
+          <View style={{ flex: 1.15, gap: 18 }}>
+            <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.8, textTransform: "uppercase", color: colors.lime }}>
+              Privacy & safety
+            </T>
+            <T
+              style={{
+                fontFamily: F.semibold,
+                fontSize: isWide ? 36 : 28,
+                lineHeight: isWide ? 40 : 32,
+                letterSpacing: -1,
+              }}
+            >
+              Human-verified.{"\n"}Built for discretion.
+            </T>
+            <T style={{ fontSize: 15, lineHeight: 23, color: colors.muted }}>
+              Every therapist and boutique hotel is manually reviewed before appearing on Relaxxoo—so you book with total confidence.
+            </T>
 
-              <View style={{ gap: 12, marginTop: 4 }}>
-                {[
-                  { icon: ShieldCheck, text: "Government ID + live selfie match required for all therapists" },
-                  { icon: BedDouble, text: "Vetted short-stay & overnight hotels with real room photos" },
-                  { icon: Clock, text: "Real-time availability: only online providers appear in search" },
-                  { icon: Star, text: "Verified client ratings & one-tap report moderation" },
-                ].map((row) => (
-                  <Row key={row.text} gap={12}>
-                    <View style={{ width: 34, height: 34, borderRadius: 17, backgroundColor: "rgba(215, 242, 74, 0.16)", alignItems: "center", justifyContent: "center" }}>
-                      <row.icon size={18} strokeWidth={ICON.stroke} color={C.lime} />
-                    </View>
-                    <T style={{ color: "#FFFFFF", fontSize: 14, flex: 1 }}>{row.text}</T>
-                  </Row>
-                ))}
-              </View>
-            </View>
-
-            <View style={{ flex: 1, width: "100%", height: 280, borderRadius: 24, overflow: "hidden" }}>
-              <Image
-                source={HERO_LANDSCAPE}
-                resizeMode="cover"
-                accessibilityLabel="Serene wellness room"
-                style={{ width: "100%", height: "100%" }}
-              />
+            <View style={{ gap: 14, marginTop: 4 }}>
+              {[
+                { icon: ShieldCheck, text: "Government ID & live selfie verification for every therapist" },
+                { icon: Clock, text: "Inbox messages automatically clear after 48 hours for privacy" },
+                { icon: BedDouble, text: "Vetted short-stay & overnight rooms with live availability" },
+                { icon: Star, text: "Verified client reviews and direct one-tap reporting" },
+              ].map((row) => (
+                <Row key={row.text} gap={12}>
+                  <View
+                    style={{
+                      width: 34,
+                      height: 34,
+                      borderRadius: 17,
+                      backgroundColor: "rgba(218, 13, 18, 0.14)",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <row.icon size={17} strokeWidth={ICON.stroke} color={colors.lime} />
+                  </View>
+                  <T style={{ fontSize: 14, lineHeight: 20, flex: 1 }}>{row.text}</T>
+                </Row>
+              ))}
             </View>
           </View>
-        </Card>
 
-        {/* ---------- 6. TWO-SIDED PROVIDER INVITATION (THERAPISTS & HOTELS) ---------- */}
-        <View style={{ gap: 20 }}>
-          <View style={{ gap: 4 }}>
-            <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>Partner with Relaxxo</T>
-            <T v="title">Work on your own terms</T>
-          </View>
-
-          <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
-            <Card style={{ flex: 1, padding: 28, gap: 14, justifyContent: "space-between" }}>
-              <View style={{ gap: 10 }}>
-                <View style={{ alignSelf: "flex-start", backgroundColor: C.lime, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 16 }}>
-                  <T style={{ fontFamily: F.medium, fontSize: 12 }}>For Massage Therapists</T>
-                </View>
-                <T v="h2" style={{ fontSize: 24, lineHeight: 30 }}>Go online when you want clients. Keep 100% of your session rates.</T>
-                <T v="label" style={{ fontSize: 15, lineHeight: 22 }}>
-                  Set your own service menu, choose home visits or studio sessions, and receive welcome bonus Connection Credits (CC) as soon as your ID verification is approved.
-                </T>
-              </View>
-              <Btn label="Join as a Therapist" tone="dark" arrow onPress={() => router.push("/auth/sign-in?as=therapist")} />
-            </Card>
-
-            <Card style={{ flex: 1, padding: 28, gap: 14, justifyContent: "space-between" }}>
-              <View style={{ gap: 10 }}>
-                <View style={{ alignSelf: "flex-start", backgroundColor: C.bg, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 16 }}>
-                  <T style={{ fontFamily: F.medium, fontSize: 12 }}>For Hotels & Short-Stays</T>
-                </View>
-                <T v="h2" style={{ fontSize: 24, lineHeight: 30 }}>Fill available rooms tonight with zero commission cut.</T>
-                <T v="label" style={{ fontSize: 15, lineHeight: 22 }}>
-                  List your room types, toggle room availability in one tap, and receive direct WhatsApp and phone inquiries from guests searching nearby.
-                </T>
-              </View>
-              <Btn label="List your Hotel" tone="lime" arrow onPress={() => router.push("/auth/sign-in?as=hotel")} />
-            </Card>
+          <View style={{ flex: 0.95, width: "100%", height: isWide ? 340 : 240, borderRadius: 24, overflow: "hidden" }}>
+            <Image
+              source={HERO_LANDSCAPE}
+              resizeMode="cover"
+              accessibilityLabel="Serene wellness room"
+              style={{ width: "100%", height: "100%" }}
+            />
           </View>
         </View>
 
-        {/* ---------- 7. TRANSPARENT CONNECTION CREDIT PACKS ---------- */}
-        <View style={{ gap: 20 }}>
-          <View style={{ gap: 4 }}>
-            <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>Simple pricing</T>
-            <T v="title">Pay as you go with Connection Credits (CC)</T>
-            <T v="label" style={{ fontSize: 15 }}>Connection Credits never expire. Secure instant checkout via Paystack.</T>
+        {/* ---------- 6. SIMPLE CREDITS PRICING ---------- */}
+        <View style={{ gap: 32 }}>
+          <View style={{ gap: 8, alignItems: "center" }}>
+            <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.8, textTransform: "uppercase", color: colors.lime }}>
+              Connection Credits
+            </T>
+            <T
+              style={{
+                fontFamily: F.semibold,
+                fontSize: isWide ? 42 : 30,
+                lineHeight: isWide ? 46 : 34,
+                letterSpacing: -1.2,
+                textAlign: "center",
+              }}
+            >
+              Pay only when you connect.
+            </T>
+            <T v="body" style={{ color: colors.muted, textAlign: "center", fontSize: 16 }}>
+              Browsing is free. Credits never expire. Instant checkout via Paystack.
+            </T>
           </View>
 
           <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
             {packs.map((p, idx) => {
               const best = idx === packs.length - 1;
               return (
-                <Card
+                <View
                   key={p.id}
                   style={{
                     flex: 1,
-                    padding: 26,
-                    gap: 12,
-                    backgroundColor: best ? C.lime : C.card,
+                    backgroundColor: best ? colors.lime : colors.card,
+                    borderWidth: best ? 0 : 1,
+                    borderColor: colors.line,
+                    borderRadius: 28,
+                    padding: 28,
+                    gap: 14,
+                    justifyContent: "space-between",
                   }}
                 >
-                  <Row style={{ justifyContent: "space-between" }}>
-                    <Row gap={8}>
-                      <Wallet size={20} strokeWidth={ICON.stroke} color={C.ink} />
-                      <T style={{ fontFamily: F.medium, fontSize: 16 }}>{p.credits} CC</T>
+                  <View style={{ gap: 10 }}>
+                    <Row style={{ justifyContent: "space-between" }}>
+                      <Row gap={8}>
+                        <Wallet size={18} strokeWidth={ICON.stroke} color={best ? colors.onLime : colors.lime} />
+                        <T style={{ fontFamily: F.medium, fontSize: 15, color: best ? colors.onLime : colors.ink }}>
+                          {p.credits} CC
+                        </T>
+                      </Row>
+                      {best ? (
+                        <View style={{ backgroundColor: "#161616", paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 }}>
+                          <T style={{ color: "#FFFFFF", fontSize: 11, fontFamily: F.semibold, letterSpacing: 0.6 }}>
+                            BEST VALUE
+                          </T>
+                        </View>
+                      ) : null}
                     </Row>
-                    {best ? (
-                      <View style={{ backgroundColor: C.ink, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12 }}>
-                        <T style={{ color: "#FFFFFF", fontSize: 11, fontFamily: F.medium }}>BEST VALUE</T>
-                      </View>
-                    ) : null}
-                  </Row>
-                  <T style={{ fontFamily: F.semibold, fontSize: 36, letterSpacing: -1 }}>{naira(p.priceNaira)}</T>
-                  <T v="small" style={{ color: C.ink, opacity: 0.75 }}>
-                    {naira(Math.round(p.priceNaira / p.credits))} per CC · Never expires
-                  </T>
-                  <Btn
-                    label="Get started"
-                    tone={best ? "dark" : "light"}
+                    <T
+                      style={{
+                        fontFamily: F.semibold,
+                        fontSize: 38,
+                        lineHeight: 42,
+                        letterSpacing: -1.2,
+                        color: best ? colors.onLime : colors.ink,
+                      }}
+                    >
+                      {naira(p.priceNaira)}
+                    </T>
+                    <T v="small" style={{ color: best ? "rgba(255,255,255,0.85)" : colors.muted }}>
+                      {naira(Math.round(p.priceNaira / p.credits))} per CC · Never expires
+                    </T>
+                  </View>
+
+                  <Pressable
                     onPress={() => router.push(isAuthenticated ? "/home/wallet" : "/auth/sign-in")}
-                    style={{ marginTop: 6 }}
-                  />
-                </Card>
+                    style={{
+                      height: 48,
+                      borderRadius: 24,
+                      backgroundColor: best ? "#161616" : colors.soft,
+                      borderWidth: best ? 0 : 1,
+                      borderColor: colors.line,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      marginTop: 8,
+                    }}
+                  >
+                    <T style={{ fontFamily: F.medium, fontSize: 15, color: "#FFFFFF" }}>Get started</T>
+                  </Pressable>
+                </View>
               );
             })}
           </View>
         </View>
 
-        {/* ---------- 8. FREQUENTLY ASKED QUESTIONS ---------- */}
-        <View style={{ gap: 16 }}>
-          <View style={{ gap: 4 }}>
-            <T v="label" style={{ textTransform: "uppercase", letterSpacing: 1 }}>FAQ</T>
-            <T v="title">Common questions</T>
+        {/* ---------- 7. FOR THERAPISTS & HOTELS ---------- */}
+        <View style={{ gap: 32 }}>
+          <View style={{ gap: 8, alignItems: "center" }}>
+            <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.8, textTransform: "uppercase", color: colors.lime }}>
+              Partner with Relaxxoo
+            </T>
+            <T
+              style={{
+                fontFamily: F.semibold,
+                fontSize: isWide ? 42 : 30,
+                lineHeight: isWide ? 46 : 34,
+                letterSpacing: -1.2,
+                textAlign: "center",
+              }}
+            >
+              Work on your own terms.
+            </T>
           </View>
 
-          <View style={{ gap: 10 }}>
+          <View style={{ flexDirection: isWide ? "row" : "column", gap: 16 }}>
+            <View
+              style={{
+                flex: 1,
+                backgroundColor: colors.card,
+                borderWidth: 1,
+                borderColor: colors.line,
+                borderRadius: 28,
+                padding: 32,
+                gap: 20,
+                justifyContent: "space-between",
+              }}
+            >
+              <View style={{ gap: 10 }}>
+                <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.4, textTransform: "uppercase", color: colors.lime }}>
+                  For Massage Therapists
+                </T>
+                <T style={{ fontFamily: F.semibold, fontSize: 26, lineHeight: 32, letterSpacing: -0.6 }}>
+                  Keep 100% of your session rates.
+                </T>
+                <T style={{ fontSize: 15, lineHeight: 23, color: colors.muted }}>
+                  Go online whenever you're ready, set your own prices, and access training videos inside Relaxxoo Massage School.
+                </T>
+              </View>
+              <Btn label="Join as a Therapist" tone="lime" arrow onPress={() => router.push("/auth/sign-in?as=therapist")} />
+            </View>
+
+            <View
+              style={{
+                flex: 1,
+                backgroundColor: colors.card,
+                borderWidth: 1,
+                borderColor: colors.line,
+                borderRadius: 28,
+                padding: 32,
+                gap: 20,
+                justifyContent: "space-between",
+              }}
+            >
+              <View style={{ gap: 10 }}>
+                <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.4, textTransform: "uppercase", color: colors.muted }}>
+                  For Hotels & Short-Stays
+                </T>
+                <T style={{ fontFamily: F.semibold, fontSize: 26, lineHeight: 32, letterSpacing: -0.6 }}>
+                  Fill empty rooms tonight with zero cut.
+                </T>
+                <T style={{ fontSize: 15, lineHeight: 23, color: colors.muted }}>
+                  Toggle live room availability in one tap and receive direct phone and WhatsApp inquiries from nearby guests.
+                </T>
+              </View>
+              <Btn label="List your Hotel" tone="light" arrow onPress={() => router.push("/auth/sign-in?as=hotel")} />
+            </View>
+          </View>
+        </View>
+
+        {/* ---------- 8. MINIMAL FAQ ---------- */}
+        <View style={{ gap: 28, alignItems: "center" }}>
+          <View style={{ gap: 8, alignItems: "center" }}>
+            <T style={{ fontFamily: F.semibold, fontSize: 12, letterSpacing: 1.8, textTransform: "uppercase", color: colors.lime }}>
+              FAQ
+            </T>
+            <T
+              style={{
+                fontFamily: F.semibold,
+                fontSize: isWide ? 38 : 28,
+                lineHeight: isWide ? 42 : 32,
+                letterSpacing: -1,
+                textAlign: "center",
+              }}
+            >
+              Questions, answered.
+            </T>
+          </View>
+
+          <View style={{ width: "100%", maxWidth: 760, borderTopWidth: 1, borderTopColor: colors.line }}>
             {FAQS.map((item, idx) => {
               const open = openFaq === idx;
               return (
                 <Pressable
                   key={item.q}
                   onPress={() => setOpenFaq(open ? null : idx)}
-                  style={{ backgroundColor: C.card, borderRadius: R.card, padding: 22, gap: 10 }}
+                  style={{
+                    borderBottomWidth: 1,
+                    borderBottomColor: colors.line,
+                    paddingVertical: 22,
+                    gap: 10,
+                  }}
                 >
-                  <Row style={{ justifyContent: "space-between" }}>
+                  <Row style={{ justifyContent: "space-between" }} gap={12}>
                     <T style={{ fontFamily: F.medium, fontSize: 17, flex: 1 }}>{item.q}</T>
                     <ChevronDown
                       size={20}
                       strokeWidth={ICON.stroke}
-                      color={C.ink}
+                      color={colors.muted}
                       style={{ transform: [{ rotate: open ? "180deg" : "0deg" }] }}
                     />
                   </Row>
-                  {open ? <T v="label" style={{ fontSize: 15, lineHeight: 22 }}>{item.a}</T> : null}
+                  {open ? <T style={{ fontSize: 15, lineHeight: 23, color: colors.muted }}>{item.a}</T> : null}
                 </Pressable>
               );
             })}
@@ -762,7 +990,7 @@ export function LandingPage() {
         <View
           style={{
             borderTopWidth: 1,
-            borderTopColor: C.line,
+            borderTopColor: colors.line,
             paddingTop: 32,
             gap: 20,
             flexDirection: isWide ? "row" : "column",
@@ -771,25 +999,25 @@ export function LandingPage() {
           }}
         >
           <View style={{ gap: 4 }}>
-            <T style={{ fontFamily: F.semibold, fontSize: 20 }}>Relaxxo</T>
-            <T v="small">Verified massage therapists & boutique stays · Lagos & Abuja, Nigeria.</T>
+            <T style={{ fontFamily: F.semibold, fontSize: 20 }}>Relaxxoo</T>
+            <T v="small">Verified massage therapists & boutique stays · Nigeria.</T>
           </View>
 
           <Row style={{ flexWrap: "wrap" }} gap={20}>
             <Pressable onPress={() => router.push("/home")}>
-              <T v="small" style={{ color: C.ink, fontFamily: F.medium }}>Browse Map & Wheel</T>
+              <T v="small" style={{ color: colors.ink, fontFamily: F.medium }}>Explore</T>
             </Pressable>
             <Pressable onPress={() => router.push("/therapists")}>
-              <T v="small" style={{ color: C.ink, fontFamily: F.medium }}>Online Therapists</T>
+              <T v="small" style={{ color: colors.ink, fontFamily: F.medium }}>Online Therapists</T>
             </Pressable>
             <Pressable onPress={() => router.push("/home/stays")}>
-              <T v="small" style={{ color: C.ink, fontFamily: F.medium }}>Available Stays</T>
+              <T v="small" style={{ color: colors.ink, fontFamily: F.medium }}>Available Stays</T>
             </Pressable>
             <Pressable onPress={() => router.push("/auth/sign-in?as=therapist")}>
-              <T v="small" style={{ color: C.ink, fontFamily: F.medium }}>Therapist Sign-up</T>
+              <T v="small" style={{ color: colors.ink, fontFamily: F.medium }}>Therapist Sign-up</T>
             </Pressable>
             <Pressable onPress={() => router.push("/auth/sign-in?as=hotel")}>
-              <T v="small" style={{ color: C.ink, fontFamily: F.medium }}>Hotel Sign-up</T>
+              <T v="small" style={{ color: colors.ink, fontFamily: F.medium }}>Hotel Sign-up</T>
             </Pressable>
           </Row>
         </View>
