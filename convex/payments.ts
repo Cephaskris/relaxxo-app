@@ -20,31 +20,54 @@ function newReference() {
 }
 
 export const createPending = internalMutation({
-  args: { userId: v.id("users"), packId: v.string() },
-  handler: async (ctx, { userId, packId }): Promise<{ reference: string; amountKobo: number; phone: string }> => {
+  args: { userId: v.id("users"), packId: v.string(), customAmountNaira: v.optional(v.number()) },
+  handler: async (ctx, { userId, packId, customAmountNaira }): Promise<{ reference: string; amountKobo: number; phone: string }> => {
     const user = await ctx.db.get(userId);
     if (!user || user.accountStatus !== "active") throw new ConvexError("Account not active");
     if (!user.role || user.role === "admin") throw new ConvexError("Not allowed");
     await rateLimit(ctx, `pay:${userId}`, 10, 3600_000);
     const settings = await getSettings(ctx);
-    const pack = settings.packs.find((p) => p.id === packId);
-    if (!pack) throw new ConvexError("Unknown credit pack");
+
+    let credits: number;
+    let priceNaira: number;
+    if (packId === "custom") {
+      const basePack = settings.packs[0] ?? { credits: 5, priceNaira: 2500 };
+      const ratePerCC = Math.max(100, Math.round(basePack.priceNaira / basePack.credits));
+      const amt = Math.floor(customAmountNaira ?? 0);
+      if (!Number.isFinite(amt) || amt < ratePerCC) {
+        throw new ConvexError(`Minimum custom top-up is ₦${ratePerCC.toLocaleString()} (1 CC)`);
+      }
+      if (amt > 500_000) throw new ConvexError("Maximum custom top-up is ₦500,000");
+      credits = Math.floor(amt / ratePerCC);
+      if (credits < 1) throw new ConvexError(`Enter at least ₦${ratePerCC.toLocaleString()} for 1 CC`);
+      priceNaira = credits * ratePerCC;
+    } else {
+      const pack = settings.packs.find((p) => p.id === packId);
+      if (!pack) throw new ConvexError("Unknown credit pack");
+      credits = pack.credits;
+      priceNaira = pack.priceNaira;
+    }
+
     const reference = newReference();
     await ctx.db.insert("payments", {
       userId,
       reference,
       packId,
-      credits: pack.credits,
-      amountKobo: pack.priceNaira * 100,
+      credits,
+      amountKobo: priceNaira * 100,
       status: "pending",
     });
-    return { reference, amountKobo: pack.priceNaira * 100, phone: user.phone ?? "" };
+    return { reference, amountKobo: priceNaira * 100, phone: user.phone ?? "" };
   },
 });
 
 export const initialize = action({
-  args: { packId: v.string(), platform: v.union(v.literal("web"), v.literal("native")) },
-  handler: async (ctx, { packId, platform }): Promise<{ url: string; reference: string; credited?: boolean }> => {
+  args: {
+    packId: v.string(),
+    customAmountNaira: v.optional(v.number()),
+    platform: v.union(v.literal("web"), v.literal("native")),
+  },
+  handler: async (ctx, { packId, customAmountNaira, platform }): Promise<{ url: string; reference: string; credited?: boolean }> => {
     const userId = await getAuthUserId(ctx);
     if (!userId) throw new ConvexError("Please sign in");
     const secret = process.env.PAYSTACK_SECRET_KEY;
@@ -53,6 +76,7 @@ export const initialize = action({
     const { reference, amountKobo, phone } = await ctx.runMutation(internal.payments.createPending, {
       userId,
       packId,
+      customAmountNaira,
     });
     if (isBypass) {
       await ctx.runMutation(internal.payments.complete, {

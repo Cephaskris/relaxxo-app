@@ -14,12 +14,16 @@ export function usePurchase(opts?: { returnTo?: string; onSuccess?: () => void }
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function buy(packId: string) {
+  async function buy(packId: string, customAmountNaira?: number) {
     setError(null);
     setMessage(null);
     setBusyPack(packId);
     try {
-      const { url, reference, credited } = await initialize({ packId, platform: Platform.OS === "web" ? "web" : "native" });
+      const { url, reference, credited } = await initialize({
+        packId,
+        customAmountNaira,
+        platform: Platform.OS === "web" ? "web" : "native",
+      });
       if (credited || !url) {
         setMessage("Connection Credits (CC) added to your wallet!");
         opts?.onSuccess?.();
