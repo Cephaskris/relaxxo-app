@@ -52,7 +52,10 @@ export function WalletScreen() {
       <T v="h2" style={{ marginTop: 24, marginBottom: 10 }}>Buy Connection Credits (CC)</T>
       <Packs />
 
-      <T v="h2" style={{ marginTop: 28, marginBottom: 10 }}>History</T>
+      <Row style={{ justifyContent: "space-between", marginTop: 28, marginBottom: 10 }}>
+        <T v="h2">History</T>
+        <T v="small">Kept for 90 days</T>
+      </Row>
       <View style={{ gap: 8 }}>
         {w.history.length === 0 ? <T v="label">No activity yet.</T> : null}
         {w.history.map((h) => (
